@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sharaj R Shetty | AI/ML Engineer, Builder, Researcher</title>
+  <meta name="description" content="Portfolio of Sharaj R Shetty, a B.Tech CSE (AI/ML) student in Bangalore, India. Experience, projects and tech stack.">
+  <meta name="theme-color" content="#0E0F11">
+  <script>
+    // Runs before first paint so a saved light theme never flashes dark.
+    try {
+      if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+    } catch (e) { /* storage blocked: stay on the dark default */ }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="sharaj@bangalore, back to top">sharaj<span>@bangalore</span></a>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle hidden>Light theme</button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="name">
+      <h1 id="name"><span>Sharaj R</span> <span>Shetty</span></h1>
+      <div class="hero-intro">
+        <p class="role">AI/ML Engineer, Builder, Researcher</p>
+        <div class="actions">
+          <a class="button button-primary" href="#projects">See projects</a>
+          <a class="button" href="mailto:sharajrsudp@gmail.com">Email me</a>
+        </div>
+      </div>
+      <!-- Static session for now. Stage (c) turns this panel into the working terminal. -->
+      <div class="terminal">
+        <p class="terminal-bar">sharaj@bangalore: ~</p>
+        <div class="terminal-body">
+          <p class="command">whoami</p>
+          <p>Sharaj R Shetty</p>
+          <p class="command">ls projects</p>
+          <ul class="terminal-list">
+            <li><a href="#chameleon">Chameleon</a></li>
+            <li><a href="#launch-doctor">Launch Doctor</a></li>
+            <li><a href="#twin">Twin</a></li>
+            <li><a href="#bordermesh">BorderMesh</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <p class="command" aria-hidden="true">cat about.txt</p>
+        <h2 id="about-title">About</h2>
+      </div>
+      <div class="section-body">
+        <p class="statement">I'm a B.Tech CSE (AI/ML) student at Intellipaat School of Technology (IST) with <span class="nowrap">S-VYASA</span> Deemed University, in the inaugural batch of 2025-29. I'm based in Bangalore, India.</p>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="section-head">
+        <p class="command" aria-hidden="true">tail experience.log</p>
+        <h2 id="experience-title">Experience</h2>
+      </div>
+      <div class="section-body">
+        <ol class="timeline">
+          <li class="entry is-present">
+            <p class="entry-dates">Aug 2026 - Present</p>
+            <div class="entry-main">
+              <h3>Research Intern</h3>
+              <p class="entry-org">Indian Institute of Technology (IIT) Indore</p>
+              <p class="entry-meta">Internship. Remote.</p>
+              <!-- DESCRIPTION SLOT: IIT Indore. Add one line here:
+              <p class="entry-description">Your description.</p> -->
+            </div>
+          </li>
+          <li class="entry is-present">
+            <p class="entry-dates">Aug 2026 - Present</p>
+            <div class="entry-main">
+              <h3>Product Advisor</h3>
+              <p class="entry-org">Aletheore</p>
+              <p class="entry-meta">Early-stage project built by a friend; I contribute product ideas and features.</p>
+              <!-- DESCRIPTION SLOT: Aletheore. Add one line here:
+              <p class="entry-description">Your description.</p> -->
+            </div>
+          </li>
+          <li class="entry">
+            <p class="entry-dates">Jan 2026 - Feb 2026</p>
+            <div class="entry-main">
+              <h3>Artificial Intelligence Intern</h3>
+              <p class="entry-org">Mirai School of Technology</p>
+              <p class="entry-meta">Internship. Bangalore Urban, Karnataka, India. Remote.</p>
+              <!-- DESCRIPTION SLOT: Mirai School of Technology. Add one line here:
+              <p class="entry-description">Your description.</p> -->
+              <ul class="tags" aria-label="Skills">
+                <li>Artificial Intelligence (AI)</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+        <div class="highlight">
+          <h3>Smart India Hackathon 2026</h3>
+          <p>Team captain, team Syntax-Squad. Selected for SIH26188.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-wide" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <p class="command" aria-hidden="true">ls projects</p>
+        <h2 id="projects-title">Projects</h2>
+      </div>
+      <div class="projects">
+        <article class="card" id="chameleon" tabindex="-1">
+          <svg class="card-art" viewBox="0 0 320 120" aria-hidden="true" focusable="false">
+            <rect x="1" y="26" width="96" height="68"/><text x="49" y="67">HEIC</text>
+            <path d="M112 60h84m-14-12 14 12-14 12"/>
+            <rect class="hot" x="211" y="26" width="96" height="68"/><text x="259" y="67">JPG</text>
+          </svg>
+          <h3>Chameleon</h3>
+          <p class="pitch">A free, no-signup, open-source file converter. Your files never leave your device.</p>
+          <p class="detail">Converts images and works with PDFs in the browser, and keeps working offline after the first visit.</p>
+          <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>React</li><li>WebAssembly</li><li>PWA</li></ul>
+          <p class="card-links">
+            <a href="https://chameleon.sharajrsudp.workers.dev">Live demo<span class="sr-only"> of Chameleon</span></a>
+            <a href="https://github.com/SHARAJ379/Chameleon">GitHub<span class="sr-only">: Chameleon</span></a>
+          </p>
+        </article>
+
+        <article class="card" id="launch-doctor" tabindex="-1">
+          <svg class="card-art" viewBox="0 0 320 120" aria-hidden="true" focusable="false">
+            <path d="M1 60h84l14-34 22 68 18-46 10 12h38"/>
+            <rect class="hot" x="211" y="26" width="96" height="68"/><text x="259" y="67">A-F</text>
+          </svg>
+          <h3>Launch Doctor</h3>
+          <p class="pitch">A pre-launch checkup for vibe-coded apps.</p>
+          <p class="detail">One command looks for common mistakes such as leaked keys, open databases and unverified payment webhooks, then gives an A-F grade and a fix prompt for each problem.</p>
+          <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>Node.js</li><li>CLI</li><li>MCP</li></ul>
+          <p class="card-links">
+            <a href="https://github.com/SHARAJ379/Launch-Doctor">GitHub<span class="sr-only">: Launch Doctor</span></a>
+            <a href="https://www.npmjs.com/package/launch-doctor">npm<span class="sr-only">: launch-doctor</span></a>
+          </p>
+        </article>
+
+        <article class="card" id="twin" tabindex="-1">
+          <svg class="card-art" viewBox="0 0 320 120" aria-hidden="true" focusable="false">
+            <rect x="1" y="6" width="150" height="46"/><text x="76" y="34">A: 200</text>
+            <rect class="hot" x="1" y="68" width="150" height="46"/><text x="76" y="96">B: 401</text>
+            <path d="M151 29h60v62h-60M211 60h36"/><text x="278" y="65">A ≠ B</text>
+          </svg>
+          <h3>Twin</h3>
+          <p class="pitch">Runs two copies of your app and shows you where they disagree.</p>
+          <p class="detail">A CLI that replays a user flow through a round-robin proxy, restarts one instance mid-flow, and reports each disagreement with file:line and a fix prompt.</p>
+          <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>Node.js</li><li>CLI</li><li>MIT</li></ul>
+          <p class="card-links">
+            <a href="https://github.com/SHARAJ379/Twin">GitHub<span class="sr-only">: Twin</span></a>
+            <a href="https://www.npmjs.com/package/@sharaj379/twin">npm<span class="sr-only">: Twin</span></a>
+          </p>
+        </article>
+
+        <article class="card" id="bordermesh" tabindex="-1">
+          <svg class="card-art" viewBox="0 0 320 120" aria-hidden="true" focusable="false">
+            <rect x="1" y="32" width="56" height="56"/><path d="M57 60h27"/>
+            <rect x="84" y="32" width="56" height="56"/><path d="M140 60h27"/>
+            <rect x="167" y="32" width="56" height="56"/><path d="M223 60h27"/>
+            <rect class="hot" x="250" y="32" width="56" height="56"/><path class="hot" d="m266 60 9 10 16-20"/>
+          </svg>
+          <h3>BorderMesh</h3>
+          <p class="pitch">An AI fake identity and document screening prototype for Smart India Hackathon 2026 (SIH26188).</p>
+          <p class="detail">Includes face-embedding duplicate detection, a SHA-256 audit chain anchored on Ethereum Sepolia, a public no-login verification page and a DPDP Act compliance dashboard.</p>
+          <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>PyTorch</li><li>OpenCV</li><li>React</li></ul>
+          <!-- When the repo goes public, replace the span with:
+          <a href="https://github.com/SHARAJ379/Border-Mesh">GitHub<span class="sr-only">: BorderMesh</span></a> -->
+          <p class="card-links"><span class="private">Private repo</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="section-head">
+        <p class="command" aria-hidden="true">cat stack.json</p>
+        <h2 id="stack-title">Stack</h2>
+      </div>
+      <div class="section-body stack">
+        <div class="stack-group">
+          <h3>Languages and data/ML</h3>
+          <ul class="chips"><li>Python</li><li>pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li><li>scikit-learn</li></ul>
+        </div>
+        <div class="stack-group">
+          <h3>Web</h3>
+          <ul class="chips"><li>JavaScript</li><li>JSON</li><li>React</li><li>Node.js</li><li>Express</li></ul>
+        </div>
+        <div class="stack-group">
+          <h3>Database</h3>
+          <ul class="chips"><li>Microsoft SQL Server</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="section-head">
+        <p class="command" aria-hidden="true">mail sharaj</p>
+        <h2 id="contact-title">Contact</h2>
+      </div>
+      <div class="section-body">
+        <a class="email" href="mailto:sharajrsudp@gmail.com">sharajrsudp<wbr>@gmail.com</a>
+        <div class="actions">
+          <button class="button button-primary" type="button" data-copy-email="sharajrsudp@gmail.com" hidden>Copy email</button>
+          <a class="button" href="https://github.com/SHARAJ379">GitHub</a>
+          <a class="button" href="https://www.linkedin.com/in/sharajrshetty">LinkedIn</a>
+        </div>
+        <p class="copy-status" role="status" data-copy-status></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sharaj R Shetty</p>
+    <p data-clock-row hidden>Bangalore time <time data-clock></time></p>
+  </footer>
+</body>
+</html>
