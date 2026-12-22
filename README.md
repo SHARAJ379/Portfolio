@@ -11,3 +11,52 @@ python -m http.server 8000
 ```
 
 Then open http://localhost:8000. Use a server rather than opening the file directly, because browsers block ES modules on `file://`.
+
+## Deploy to Cloudflare Pages (main option)
+
+1. In the Cloudflare dashboard, open **Workers & Pages** and select **Create application**.
+2. At the bottom of the page, select **Get started** (or **Continue to Pages**), then **Import an existing Git repository**.
+3. Choose **GitHub**, sign in if asked, pick the `Portfolio` repo and select **Begin setup**.
+4. Fill in the build settings:
+
+   | Setting | Value |
+   |---|---|
+   | Production branch | `main` |
+   | Framework preset | None |
+   | Build command | leave blank |
+   | Build output directory | `/` (the repo root) |
+   | Environment variables | none |
+
+5. Select **Save and Deploy**. Every push to `main` then deploys again by itself.
+6. Follow "Change the site address" below, because the site ships with the GitHub Pages address.
+
+Cloudflare now suggests Workers for new static sites, but Pages is still supported.
+
+## Deploy to GitHub Pages (fallback)
+
+1. In the repo on GitHub, open **Settings**, then **Pages**.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Choose the branch `main` and the folder `/ (root)`, then select **Save**.
+4. After a minute or two the site is at https://sharaj379.github.io/Portfolio/.
+
+Every path in the site is relative, so it works both at a domain root and under `/Portfolio/`.
+
+## Change the site address
+
+The public address is `https://sharaj379.github.io/Portfolio/`. Search engines and link previews need it written out in full, so it appears in three files:
+
+- `index.html`, in the block marked `SITE ADDRESS` (canonical link, `og:url`, `og:image`, JSON-LD `url`)
+- `sitemap.xml`
+- `robots.txt`
+
+To move the site, replace that address in those three files with the new one, keeping the `/` at the end. If you publish on both hosts, use the address you want people to find.
+
+## After deploying
+
+- Open the site on a phone and try the terminal, the "Go to" menu and the theme button.
+- Paste the address into a LinkedIn or WhatsApp message to check the preview image.
+- Search engines only read `robots.txt` at the root of a domain, so under `/Portfolio/` it is ignored. On GitHub Pages, submit `sitemap.xml` in Google Search Console instead.
+
+## Fonts
+
+Big Shoulders Display and IBM Plex Mono are served from `fonts/`, under the SIL Open Font License included there.
