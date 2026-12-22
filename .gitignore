@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Personal documents: this repo is public
+*.pdf
+*.doc
+*.docx
+private/
+
+# Tooling and OS files
+node_modules/
+.wrangler/
+.lighthouseci/
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
