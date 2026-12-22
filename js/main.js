@@ -8,6 +8,8 @@ import { initRoles, scrambleName } from "./hero.js";
 import { initScroll } from "./scroll.js";
 import { initReveals } from "./reveal.js";
 import { initCards } from "./cards.js";
+import { initTerminal } from "./terminal.js";
+import { initPalette } from "./palette.js";
 
 initTheme();
 initClock();
@@ -18,4 +20,6 @@ initRoles();
 initScroll();
 initReveals();
 initCards();
+initTerminal();
+initPalette();
 playBoot().then(scrambleName);
