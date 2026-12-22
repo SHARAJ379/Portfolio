@@ -20,6 +20,5 @@ function render() {
 export function initTheme() {
   const button = document.querySelector("[data-theme-toggle]");
   button.addEventListener("click", toggleTheme);
-  button.hidden = false;
   render();
 }

@@ -21,6 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Controls that need JavaScript take up their space from the start, so nothing shifts. -->
+  <noscript><style>.terminal-form, .terminal-keys, .palette-open, .theme-toggle, .motion-toggle { display: none; }</style></noscript>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -46,7 +48,8 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle hidden>Light theme</button>
+    <button class="palette-open" type="button" aria-haspopup="dialog" data-palette-open>Go to <kbd>Ctrl K</kbd></button>
+    <button class="theme-toggle" type="button" data-theme-toggle>Light theme</button>
   </header>
 
   <main id="main" tabindex="-1">
@@ -58,13 +61,13 @@
         <div class="actions">
           <a class="button button-primary" href="#projects">See projects</a>
           <a class="button" href="mailto:sharajrsudp@gmail.com">Email me</a>
-          <button class="motion-toggle" type="button" data-motion-toggle hidden>Pause motion</button>
+          <button class="motion-toggle" type="button" data-motion-toggle>Pause motion</button>
         </div>
       </div>
-      <!-- Static session for now. Stage (c) turns this panel into the working terminal. -->
-      <div class="terminal">
+      <!-- Without JavaScript this is a static transcript. js/terminal.js makes it live. -->
+      <div class="terminal" role="region" aria-label="Terminal" data-terminal>
         <p class="terminal-bar">sharaj@bangalore: ~</p>
-        <div class="terminal-body">
+        <div class="terminal-body" role="log" aria-label="Terminal output" data-terminal-output>
           <p class="command">whoami</p>
           <p>Sharaj R Shetty</p>
           <p class="command">ls projects</p>
@@ -74,6 +77,16 @@
             <li><a href="#twin">Twin</a></li>
             <li><a href="#bordermesh">BorderMesh</a></li>
           </ul>
+        </div>
+        <form class="terminal-form">
+          <label for="terminal-input"><span aria-hidden="true">$</span><span class="sr-only">Terminal command</span></label>
+          <input id="terminal-input" type="text" placeholder="Type help" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        </form>
+        <div class="terminal-keys" role="group" aria-label="Run a command">
+          <button type="button" data-run="help">help</button>
+          <button type="button" data-run="projects">projects</button>
+          <button type="button" data-run="stack">stack</button>
+          <button type="button" data-run="contact">contact</button>
         </div>
       </div>
     </section>
@@ -253,5 +266,14 @@
     <p>Sharaj R Shetty</p>
     <p data-clock-row hidden>Bangalore time <time data-clock></time></p>
   </footer>
+
+  <dialog class="palette" aria-label="Go to a section" data-palette>
+    <div class="palette-body">
+      <input type="text" role="combobox" aria-label="Search sections, projects and actions" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="Go to..." autocomplete="off" autocapitalize="none" spellcheck="false">
+      <ul id="palette-list" role="listbox" aria-label="Results"></ul>
+      <p role="status" data-palette-empty></p>
+      <form method="dialog"><button type="submit">Close</button></form>
+    </div>
+  </dialog>
 </body>
 </html>
