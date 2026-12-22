@@ -1,7 +1,21 @@
 import { initTheme } from "./theme.js";
 import { initClock } from "./clock.js";
 import { initCopyEmail } from "./copy-email.js";
+import { initMotion } from "./motion.js";
+import { playBoot } from "./boot.js";
+import { initNetwork } from "./network.js";
+import { initRoles, scrambleName } from "./hero.js";
+import { initScroll } from "./scroll.js";
+import { initReveals } from "./reveal.js";
+import { initCards } from "./cards.js";
 
 initTheme();
 initClock();
 initCopyEmail();
+initMotion();
+initNetwork();
+initRoles();
+initScroll();
+initReveals();
+initCards();
+playBoot().then(scrambleName);
