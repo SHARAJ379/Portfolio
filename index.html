@@ -10,7 +10,12 @@
     // Runs before first paint so a saved light theme never flashes dark.
     try {
       if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
-    } catch (e) { /* storage blocked: stay on the dark default */ }
+      // First visit only. Skipped for reduced motion and for links straight to a section.
+      if (!localStorage.getItem("booted")) {
+        localStorage.setItem("booted", "1");
+        if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.dataset.boot = "";
+      }
+    } catch (e) { /* storage blocked: dark theme, no intro */ }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +26,16 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <div class="boot" role="region" aria-label="Intro" data-boot-overlay>
+    <div class="boot-text" aria-hidden="true">
+      <p><span data-boot-line></span><span class="caret"></span></p>
+      <p data-boot-answer></p>
+    </div>
+    <button class="button" type="button">Skip intro</button>
+  </div>
+
   <header class="site-header">
+    <div class="progress" aria-hidden="true"><span data-progress></span></div>
     <a class="brand" href="#top" aria-label="sharaj@bangalore, back to top">sharaj<span>@bangalore</span></a>
     <nav class="site-nav" aria-label="Sections">
       <ul>
@@ -37,12 +51,14 @@
 
   <main id="main" tabindex="-1">
     <section class="hero" id="top" aria-labelledby="name">
-      <h1 id="name"><span>Sharaj R</span> <span>Shetty</span></h1>
+      <canvas class="network" data-network aria-hidden="true"></canvas>
+      <h1 id="name"><span data-line>Sharaj R</span> <span data-line>Shetty</span></h1>
       <div class="hero-intro">
-        <p class="role">AI/ML Engineer, Builder, Researcher</p>
+        <p class="role" data-roles>AI/ML Engineer, Builder, Researcher</p>
         <div class="actions">
           <a class="button button-primary" href="#projects">See projects</a>
           <a class="button" href="mailto:sharajrsudp@gmail.com">Email me</a>
+          <button class="motion-toggle" type="button" data-motion-toggle hidden>Pause motion</button>
         </div>
       </div>
       <!-- Static session for now. Stage (c) turns this panel into the working terminal. -->
@@ -80,6 +96,8 @@
       <div class="section-body">
         <ol class="timeline">
           <li class="entry is-present">
+            <span class="entry-line" aria-hidden="true"></span>
+            <span class="entry-pulse" aria-hidden="true"></span>
             <p class="entry-dates">Aug 2026 - Present</p>
             <div class="entry-main">
               <h3>Research Intern</h3>
@@ -90,6 +108,8 @@
             </div>
           </li>
           <li class="entry is-present">
+            <span class="entry-line" aria-hidden="true"></span>
+            <span class="entry-pulse" aria-hidden="true"></span>
             <p class="entry-dates">Aug 2026 - Present</p>
             <div class="entry-main">
               <h3>Product Advisor</h3>

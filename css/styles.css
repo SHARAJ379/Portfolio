@@ -101,8 +101,8 @@ h1 {
   text-transform: uppercase;
   letter-spacing: -0.015em;
 }
-h1 span { display: block; }
-h1 span + span { color: var(--accent); }
+h1 [data-line] { display: block; }
+h1 [data-line] + [data-line] { color: var(--accent); }
 .role { max-width: 24ch; font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.35; font-weight: 500; text-wrap: balance; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
 .button {
@@ -167,6 +167,7 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
 .projects { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; }
 .card {
   grid-column: span 7;
+  position: relative; isolation: isolate; overflow: clip;
   display: flex; flex-direction: column;
   padding: clamp(1.25rem, 2.5vw, 2rem);
   background: var(--panel); border: 1px solid var(--line);
@@ -188,7 +189,8 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
 /* ---------- Stack ---------- */
 .stack { display: grid; gap: 2.5rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
-.chips li { padding: 0.6rem 1.1rem; background: var(--panel); border: 1px solid var(--line); font-size: 1.0625rem; }
+/* The filled state is the resting state; js/reveal.js sweeps it in. */
+.chips li { position: relative; isolation: isolate; padding: 0.6rem 1.1rem; background: var(--panel); border: 1px solid var(--line); font-size: 1.0625rem; }
 
 /* ---------- Contact and footer ---------- */
 .email { font: 800 clamp(2.25rem, 6vw, 5rem)/1.05 var(--display); text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
@@ -199,6 +201,72 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
   color: var(--muted); font-size: 0.875rem;
 }
 .site-footer time { color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* ---------- Motion ---------- */
+.boot { display: none; }
+[data-boot] .boot {
+  position: fixed; inset: 0; z-index: 30;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 2rem;
+  padding: clamp(2rem, 12vh, 7rem) var(--gutter) 2rem;
+  background: var(--bg);
+  font-size: clamp(1rem, 2.6vw, 1.75rem);
+  animation: boot-failsafe 1ms 4s forwards; /* never trap anyone if the script fails */
+}
+.boot .button { font-size: 1rem; }
+.caret { display: inline-block; width: 0.6em; height: 1.1em; margin-left: 0.1em; vertical-align: text-bottom; background: var(--accent); }
+@keyframes boot-failsafe { to { visibility: hidden; } }
+
+.progress { position: absolute; inset: auto 0 -1px; height: 2px; overflow: hidden; }
+.progress span { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+
+.site-nav a { position: relative; }
+.site-nav a::after {
+  content: ""; position: absolute; inset: auto 0 0.45rem; height: 2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.25s;
+}
+.site-nav a[aria-current]::after { transform: none; }
+
+.hero { position: relative; isolation: isolate; }
+.network { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+h1 { position: relative; }
+h1.is-rolling [data-line] { color: transparent; }
+.reels { position: absolute; inset: 0; }
+.reel { position: absolute; overflow: hidden; text-align: center; }
+.reel span { display: block; white-space: pre; will-change: transform; }
+
+.role-stage { display: grid; }
+.role-item { grid-area: 1 / 1; opacity: 0; }
+.role-item.is-current { opacity: 1; }
+.motion-toggle { min-height: 3rem; padding: 0; background: none; border: 0; color: var(--muted); font-size: 0.875rem; text-decoration: underline; text-underline-offset: 0.25em; }
+.motion-toggle:hover { color: var(--accent); }
+
+.entry-line {
+  position: absolute; left: 0.3125rem; top: 0.8rem; bottom: -0.8rem; width: 2px;
+  background: var(--accent); transform-origin: top;
+}
+.entry-pulse { position: absolute; left: 0; top: 0.5rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--accent); opacity: 0; }
+
+.card-spot {
+  position: absolute; z-index: -1; top: -16rem; left: -16rem; width: 32rem; height: 32rem;
+  background: radial-gradient(closest-side, var(--accent), transparent);
+  opacity: 0; transition: opacity 0.3s; pointer-events: none;
+}
+.card.is-lit .card-spot { opacity: 0.14; }
+
+.chips li::before, .chips li::after { content: ""; position: absolute; z-index: -1; transform-origin: left; background: var(--accent); }
+.chips li::before { inset: 0; opacity: 0.16; }
+.chips li::after { inset: auto 0 0; height: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .card { transition: transform 0.15s ease-out; }
+  [data-motion="on"] .entry-pulse { animation: pulse 2s ease-out infinite; }
+}
+@keyframes pulse {
+  from { transform: none; opacity: 0.6; }
+  to { transform: scale(3); opacity: 0; }
+}
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 56rem) {
