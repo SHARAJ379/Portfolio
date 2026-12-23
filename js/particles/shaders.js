@@ -135,8 +135,8 @@ void main() {
     v = vec3(gap.x * 5.0, 0.0, 0.0);
   }
 
-  // Falling flakes tumble. Motion is heat: one that flies home at speed keeps its orange back
-  // to us, and turns face up as it lands.
+  // Falling flakes tumble. Motion is heat: one that flies home at speed keeps its back to us,
+  // and turns face up as it lands.
   if (stage == FALLING) {
     spin += ((r.z - 0.5) * 44.0 - spin) * 9.0 * uDt;
   } else {
@@ -156,7 +156,7 @@ precision mediump float;
 void main() {}`;
 
 export const DRAW_VERTEX = `${SHARED}
-uniform vec3 uInk, uAccent, uGround;
+uniform vec3 uInk, uAccent, uFast, uGround;
 uniform float uCalm; // fades the resting shimmer out before the loop sleeps
 flat out vec3 vColor;
 
@@ -180,8 +180,11 @@ void main() {
   vec2 at = mix(uView * 0.5, p.xy, depth);
   gl_Position = vec4(at / uView * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
 
-  bool accent = place.z < 0.0;
-  vec3 color = accent || c < 0.0 ? uAccent : uInk;
+  // Motion is heat. A flake warms up with its speed, through the accent to the colour of the
+  // fastest ones, and cools down as it lands. Its back is never cooler than the accent.
+  float heat = smoothstep(150.0, 2300.0, length(aVelocity.xy) / uScale * (0.8 + 0.4 * r.x));
+  vec3 color = place.z < 0.0 || c < 0.0 ? uAccent : mix(uInk, uAccent, smoothstep(0.0, 0.3, heat));
+  color = mix(color, uFast, smoothstep(0.3, 0.9, heat));
 
   // Pushed flakes lean, so folds catch the light like silk.
   vec2 lean = (aPosition.xy - rest) / (46.0 * uScale);
