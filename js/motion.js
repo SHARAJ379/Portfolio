@@ -9,19 +9,22 @@ try { paused = localStorage.getItem("motion") === "paused"; } catch { /* storage
 export const motionAllowed = () => !query.matches && !paused;
 export const onMotionChange = (fn) => listeners.add(fn);
 
-export function initMotion() {
+function render() {
   const button = document.querySelector("[data-motion-toggle]");
-  const render = () => {
-    root.dataset.motion = motionAllowed() ? "on" : "off";
-    button.hidden = query.matches;
-    button.textContent = paused ? "Play motion" : "Pause motion";
-    listeners.forEach((fn) => fn());
-  };
-  button.addEventListener("click", () => {
-    paused = !paused;
-    try { localStorage.setItem("motion", paused ? "paused" : "on"); } catch { /* lasts for this visit */ }
-    render();
-  });
+  root.dataset.motion = motionAllowed() ? "on" : "off";
+  button.hidden = query.matches;
+  button.textContent = paused ? "Play motion" : "Pause motion";
+  listeners.forEach((fn) => fn());
+}
+
+export function toggleMotion() {
+  paused = !paused;
+  try { localStorage.setItem("motion", paused ? "paused" : "on"); } catch { /* lasts for this visit */ }
+  render();
+}
+
+export function initMotion() {
+  document.querySelector("[data-motion-toggle]").addEventListener("click", toggleMotion);
   query.addEventListener("change", render);
   render();
 }

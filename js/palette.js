@@ -1,4 +1,5 @@
 import { toggleTheme } from "./theme.js";
+import { toggleMotion } from "./motion.js";
 import { focusTerminal } from "./terminal.js";
 import { goTo } from "./navigate.js";
 
@@ -12,6 +13,7 @@ function buildItems() {
     ...[...document.querySelectorAll(".card")].map((card) => jump(label(card.querySelector("h3")), card.id, "Project")),
     { name: "Use the terminal", kind: "Action", run: focusTerminal },
     { name: "Switch theme", kind: "Action", run: toggleTheme },
+    { name: "Pause or play motion", kind: "Action", run: toggleMotion },
   ];
 }
 
