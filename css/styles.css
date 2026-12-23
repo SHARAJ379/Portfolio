@@ -8,17 +8,30 @@
 @font-face { font-family: "Display Fallback 2"; src: local("Arial Bold"), local("Roboto Bold"), local("Roboto"); size-adjust: 68.6%; }
 @font-face { font-family: "Mono Fallback"; src: local("Courier New"); }
 
-/* ---------- Tokens: light in :root, dark overrides below ---------- */
+/* ---------- Colours: Marigold ----------
+   Each colour has a job.
+   --accent  what to look at or press: surname, links, main button, focus ring
+   --second  what supports it: timeline, banner, chips. --second-text is the same job in small print
+   --panel   a box on the page. --soft is a quieter fill for buttons, tags and chips
+   --band    the ground behind the projects
+   --line    see-through on purpose. Tone tells boxes apart; their borders only show in
+             high-contrast mode, which takes the tones away. */
 :root {
   color-scheme: light;
-  --bg: #f4f1ea;
-  --panel: #ffffff;
-  --text: #1a1a18;
-  --muted: #5c5952;
-  --line: #cfcabd;
-  --control: #85806f;
-  --accent: #b8330f;
-  --on-accent: #ffffff;
+  --bg: #fef2d5;
+  --band: #ffe19e;
+  --panel: #fffaed;
+  --soft: #fdda8b;
+  --text: #003138;
+  --muted: #30626a;
+  --line: transparent;
+  --rail: #dcb765;
+  --control: #538288;
+  --accent: #d8045c;
+  --on-accent: #fef9f1;
+  --second: #ffab00;
+  --second-text: #035b65;
+  --on-second: #001e23;
 
   --display: "Big Shoulders Display", "Display Fallback", "Display Fallback 2", sans-serif;
   --mono: "IBM Plex Mono", "Mono Fallback", monospace;
@@ -26,16 +39,23 @@
   --header: 4rem;
 }
 
-[data-theme="dark"] {
+/* The terminal and the "Go to" menu are dark in both themes. */
+[data-theme="dark"], .terminal, .palette {
   color-scheme: dark;
-  --bg: #0e0f11;
-  --panel: #16181b;
-  --text: #ece9e2;
-  --muted: #a09d96;
-  --line: #2e3136;
-  --control: #6f7279;
-  --accent: #ff5c35;
-  --on-accent: #0e0f11;
+  --bg: #002a30;
+  --band: #001f23;
+  --panel: #013a40;
+  --soft: #074c51;
+  --text: #fbf3df;
+  --muted: #a4cccb;
+  --rail: #1d585f;
+  --control: #689fa3;
+  --accent: #ffab00;
+  --on-accent: #002429;
+  --second: #fe7ba0;
+  --second-text: #fe7ba0;
+  --on-second: #002429;
+  color: var(--text);
 }
 
 /* ---------- Base ---------- */
@@ -90,10 +110,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .site-nav a { display: block; padding-block: 0.7rem; text-decoration: none; }
 .theme-toggle, .palette-open {
   min-height: 2.75rem; padding: 0.4rem 0.8rem;
-  background: none; border: 1px solid var(--control); white-space: nowrap;
+  background: var(--soft); border: 1px solid var(--line); white-space: nowrap;
 }
 .palette-open kbd { font: inherit; color: var(--muted); }
-.theme-toggle:hover, .palette-open:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle:hover, .palette-open:hover { background: var(--text); color: var(--bg); }
+.palette-open:hover kbd { color: inherit; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -121,12 +142,11 @@ h1 [data-line] + [data-line] { color: var(--accent); }
 .button {
   display: inline-flex; align-items: center; min-height: 3rem;
   padding: 0.5rem 1.25rem;
-  background: var(--bg); border: 1px solid var(--control);
+  background: var(--soft); border: 1px solid var(--line);
   font-weight: 500; text-decoration: none;
 }
-.button:hover { border-color: var(--accent); color: var(--accent); }
-.button-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.button-primary:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+.button-primary { background: var(--accent); color: var(--on-accent); }
+.button:hover { background: var(--text); color: var(--bg); }
 
 .terminal { background: var(--panel); border: 1px solid var(--line); font-size: 0.9375rem; }
 .terminal-bar { padding: 0.5rem 1rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 0.8125rem; }
@@ -162,12 +182,13 @@ h1 [data-line] + [data-line] { color: var(--accent); }
 /* ---------- Command palette ---------- */
 .palette {
   width: min(36rem, calc(100% - 2rem)); margin: 12vh auto auto; padding: 0;
-  background: var(--panel); color: var(--text); border: 1px solid var(--control);
+  background: var(--panel); color: var(--text); border: 1px solid var(--line);
 }
-.palette::backdrop { background: rgb(0 0 0 / 0.6); }
+.palette::backdrop { background: rgb(0 25 29 / 0.75); }
+[data-theme="light"] .palette::backdrop { background: rgb(254 242 213 / 0.85); }
 .palette input {
   width: 100%; min-height: 3.5rem; padding: 0 1.25rem;
-  background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--text); font: 400 1.125rem/1.4 var(--mono);
+  background: var(--soft); border: 0; border-bottom: 1px solid var(--line); color: var(--text); font: 400 1.125rem/1.4 var(--mono);
 }
 .palette input:focus-visible, .palette button:focus-visible { outline-offset: -3px; }
 .palette ul { max-height: min(22rem, 50vh); overflow-y: auto; }
@@ -187,7 +208,9 @@ h1 [data-line] + [data-line] { color: var(--accent); }
   padding: clamp(4rem, 9vw, 8rem) var(--gutter);
   border-top: 1px solid var(--line);
 }
-.section-wide { grid-template-columns: minmax(0, 1fr); }
+.section-wide { grid-template-columns: minmax(0, 1fr); position: relative; }
+.section-wide::before { content: ""; position: absolute; z-index: -2; inset: 0; background: var(--band); } /* under the particles, which are at -1 */
+.section-head .command::before { color: var(--second-text); }
 .section-head { align-self: start; }
 h2 { font: 800 clamp(3.25rem, 6vw, 5.5rem)/0.95 var(--display); text-transform: uppercase; margin-top: 0.5rem; }
 h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
@@ -215,8 +238,8 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
   [data-particles="live"] [data-form] { opacity: 0; touch-action: pan-y pinch-zoom; } /* sideways swipes play, up and down scrolls */
   /* While its flakes are elsewhere, a form shows the outline they will land in. */
   [data-particles="live"] [data-empty] { opacity: 1; }
-  [data-particles="live"] [data-empty], [data-particles="live"] [data-empty] [data-line] { color: transparent; -webkit-text-stroke: 1px var(--line); }
-  [data-particles="live"] [data-empty] path { fill: none; stroke: var(--line); vector-effect: non-scaling-stroke; }
+  [data-particles="live"] [data-empty], [data-particles="live"] [data-empty] [data-line] { color: transparent; -webkit-text-stroke: 1px var(--rail); }
+  [data-particles="live"] [data-empty] path { fill: none; stroke: var(--rail); vector-effect: non-scaling-stroke; }
 }
 @media (pointer: coarse) { [data-particles="live"] [data-form] { -webkit-user-select: none; user-select: none; } }
 
@@ -228,7 +251,7 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
 }
 .entry::before {
   content: ""; position: absolute; left: 0.3125rem; top: 0.8rem; bottom: -0.8rem;
-  width: 2px; background: var(--line);
+  width: 2px; background: var(--rail);
 }
 .entry:last-child::before { display: none; }
 .entry::after {
@@ -236,12 +259,12 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
   width: 0.75rem; height: 0.75rem; border-radius: 50%;
   background: var(--bg); border: 2px solid var(--control);
 }
-.entry.is-present::after { background: var(--accent); border-color: var(--accent); }
+.entry.is-present::after { background: var(--second); border-color: var(--second); }
 .entry-dates { color: var(--muted); }
 .entry-main h3 { margin-top: -0.05rem; }
 .entry-meta { max-width: 56ch; color: var(--muted); }
 .entry-description { max-width: 60ch; margin-top: 0.5rem; }
-.highlight { padding: 1.5rem; background: var(--accent); color: var(--on-accent); }
+.highlight { padding: 1.5rem; background: var(--second); color: var(--on-second); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 .tags li { padding: 0.15rem 0.6rem; border: 1px solid var(--line); font-size: 0.875rem; }
@@ -287,14 +310,19 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
 }
 .site-footer time { color: var(--text); font-variant-numeric: tabular-nums; }
 
+/* ---------- Tones instead of outlines ---------- */
+.terminal-bar, .terminal-keys button, .tags li { background: var(--soft); }
+.terminal-form { background: var(--band); }
+.terminal-keys { gap: 2px; }
+
 /* ---------- Motion ---------- */
 .progress { position: absolute; inset: auto 0 -1px; height: 2px; overflow: hidden; }
-.progress span { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.progress span { display: block; height: 100%; background: var(--second-text); transform: scaleX(0); transform-origin: left; }
 
 .site-nav a { position: relative; }
 .site-nav a::after {
   content: ""; position: absolute; inset: auto 0 0.45rem; height: 2px;
-  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  background: var(--second-text); transform: scaleX(0); transform-origin: left;
   transition: transform 0.25s;
 }
 .site-nav a[aria-current]::after { transform: none; }
@@ -304,20 +332,20 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
 
 .entry-line {
   position: absolute; left: 0.3125rem; top: 0.8rem; bottom: -0.8rem; width: 2px;
-  background: var(--accent); transform-origin: top;
+  background: var(--second); transform-origin: top;
 }
-.entry-pulse { position: absolute; left: 0; top: 0.5rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--accent); opacity: 0; }
+.entry-pulse { position: absolute; left: 0; top: 0.5rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--second); opacity: 0; }
 
 .card-spot {
   position: absolute; z-index: -1; top: -16rem; left: -16rem; width: 32rem; height: 32rem;
-  background: radial-gradient(closest-side, var(--accent), transparent);
+  background: radial-gradient(closest-side, var(--soft), transparent);
   opacity: 0; transition: opacity 0.3s; pointer-events: none;
 }
-.card.is-lit .card-spot { opacity: 0.14; }
+.card.is-lit .card-spot { opacity: 0.8; }
 
-.chips li::before, .chips li::after { content: ""; position: absolute; z-index: -1; transform-origin: left; background: var(--accent); }
-.chips li::before { inset: 0; opacity: 0.16; }
-.chips li::after { inset: auto 0 0; height: 2px; }
+.chips li::before, .chips li::after { content: ""; position: absolute; z-index: -1; transform-origin: left; }
+.chips li::before { inset: 0; background: var(--soft); }
+.chips li::after { inset: auto 0 0; height: 3px; background: var(--second); }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

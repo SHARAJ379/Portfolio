@@ -12,6 +12,10 @@ python -m http.server 8000
 
 Then open http://localhost:8000. Use a server rather than opening the file directly, because browsers block ES modules on `file://`.
 
+## Colours
+
+The palette is Marigold: deep teal, cream, marigold and pink. Both themes are set at the top of `css/styles.css`, where a comment says what each colour is for. The page's background colour is also written in two places CSS cannot reach: the `theme-color` line in `index.html` and `BAR_COLOR` in `js/theme.js`, which tint the browser's address bar.
+
 ## The particle name
 
 The name and each section's symbol are ordinary text and SVG, marked `data-form` in `index.html`. `js/particles/` traces them, and a WebGL2 canvas of flakes stands in for them while it runs. Without WebGL, with reduced motion, in a background tab or after "Pause motion", visitors see the originals.
