@@ -59,8 +59,13 @@ export function initPalette() {
 
   const open = () => {
     input.value = "";
+    // On a touch screen the menu opens without the on-screen keyboard, which would cover half of it.
+    input.inputMode = matchMedia("(pointer: coarse)").matches ? "none" : "text";
     dialog.showModal();
     render();
+    // Start at the section the visitor is in.
+    const here = document.querySelector(".site-nav [aria-current]");
+    if (here) mark(shown.findIndex((item) => item.name === label(here)));
   };
 
   addEventListener("keydown", (event) => {
@@ -70,6 +75,13 @@ export function initPalette() {
   });
   opener.addEventListener("click", open);
   input.addEventListener("input", render);
+  // A tap on the field asks for the keyboard after all. It only appears on a fresh focus.
+  input.addEventListener("click", () => {
+    if (input.inputMode !== "none") return;
+    input.blur();
+    input.inputMode = "text";
+    input.focus();
+  });
   input.addEventListener("keydown", (event) => {
     if (event.key === "Enter") { event.preventDefault(); if (shown[active]) choose(shown[active]); return; }
     const step = { ArrowUp: -1, ArrowDown: 1 }[event.key];

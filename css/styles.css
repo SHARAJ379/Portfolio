@@ -170,7 +170,7 @@ h1 [data-line] + [data-line] { color: var(--accent); }
   background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--text); font: 400 1.125rem/1.4 var(--mono);
 }
 .palette input:focus-visible, .palette button:focus-visible { outline-offset: -3px; }
-.palette ul { max-height: min(22rem, 50vh); overflow-y: auto; }
+.palette ul { max-height: 50vh; max-height: min(37rem, 88dvh - 8.5rem); overflow-y: auto; }
 .palette li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 1.25rem; cursor: pointer; }
 .palette li span { color: var(--muted); font-size: 0.875rem; }
 .palette li[aria-selected="true"], .palette li[aria-selected="true"] span { background: var(--accent); color: var(--on-accent); }
@@ -330,11 +330,17 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
 }
 
 /* ---------- Smaller screens ---------- */
-@media (max-width: 64rem) {
+@media (max-width: 72rem) {
   .site-header, .site-nav ul { gap: 1rem; }
   .palette-open kbd { display: none; } /* phones and tablets have no Ctrl key */
 }
 @media (max-width: 56rem) {
+  /* One row. The sections move into the "Go to" menu. */
+  :root { --header: 3.5rem; }
+  .site-header { gap: 0.5rem; }
+  .site-nav { display: none; }
+  .palette-open { margin-left: auto; }
+  .theme-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* still read out */
   .section, .hero { grid-template-columns: minmax(0, 1fr); }
   .role { max-width: 24ch; min-height: 2.7em; }
   .role-now { font-size: 1.4em; line-height: 1.93; } /* one large line in the space of two */
@@ -342,18 +348,7 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
   .card, .card:nth-child(4n + 2), .card:nth-child(4n + 3) { grid-column: 1 / -1; }
 }
 @media (max-width: 48rem) {
-  :root { --header: 6.5rem; }
-  .site-header { flex-wrap: wrap; gap: 0 1rem; justify-content: space-between; padding-top: 0.4rem; }
-  .palette-open { margin-left: auto; }
-  .site-nav { order: 3; width: 100%; margin: 0; }
-  .site-nav ul { justify-content: space-between; gap: 0.25rem; }
-  .site-nav a { font-size: 0.8125rem; }
-  .hero { padding-top: 2.5rem; }
   .entry { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 24rem) {
-  .site-header { column-gap: 0.5rem; }
-  .theme-toggle, .palette-open { padding-inline: 0.5rem; }
 }
 @media (max-width: 22rem) {
   .brand span { display: none; }
