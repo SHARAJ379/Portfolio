@@ -90,7 +90,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .site-nav a { display: block; padding-block: 0.7rem; text-decoration: none; }
 .theme-toggle, .palette-open {
   min-height: 2.75rem; padding: 0.4rem 0.8rem;
-  background: none; border: 1px solid var(--control);
+  background: none; border: 1px solid var(--control); white-space: nowrap;
 }
 .palette-open kbd { font: inherit; color: var(--muted); }
 .theme-toggle:hover, .palette-open:hover { border-color: var(--accent); color: var(--accent); }
@@ -325,6 +325,10 @@ h1.is-rolling [data-line] { color: transparent; }
 }
 
 /* ---------- Smaller screens ---------- */
+@media (max-width: 64rem) {
+  .site-header, .site-nav ul { gap: 1rem; }
+  .palette-open kbd { display: none; } /* phones and tablets have no Ctrl key */
+}
 @media (max-width: 56rem) {
   .section, .hero { grid-template-columns: minmax(0, 1fr); }
   .hero { min-height: 0; }
@@ -334,7 +338,6 @@ h1.is-rolling [data-line] { color: transparent; }
   :root { --header: 6.5rem; }
   .site-header { flex-wrap: wrap; gap: 0 1rem; justify-content: space-between; padding-top: 0.4rem; }
   .palette-open { margin-left: auto; }
-  .palette-open kbd { display: none; } /* no Ctrl key on a phone */
   .site-nav { order: 3; width: 100%; margin: 0; }
   .site-nav ul { justify-content: space-between; gap: 0.25rem; }
   .site-nav a { font-size: 0.8125rem; }
