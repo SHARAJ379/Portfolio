@@ -12,6 +12,20 @@ python -m http.server 8000
 
 Then open http://localhost:8000. Use a server rather than opening the file directly, because browsers block ES modules on `file://`.
 
+## The particle name
+
+The name and each section's symbol are ordinary text and SVG, marked `data-form` in `index.html`. `js/particles/` traces them, and a WebGL2 canvas of flakes stands in for them while it runs. Without WebGL, with reduced motion, in a background tab or after "Pause motion", visitors see the originals.
+
+| File in `js/particles/` | What it does |
+|---|---|
+| `index.js` | starts, stops and follows the scroll position |
+| `forms.js` | turns text or SVG into flakes |
+| `shaders.js`, `engine.js` | the physics and the drawing, on the graphics card |
+| `input.js` | cursor, touch and taps |
+| `quality.js` | steps down when frames run slow |
+
+To change a symbol, edit its SVG. Paths with `class="hot"` use the accent colour.
+
 ## Deploy to Cloudflare Pages (main option)
 
 1. In the Cloudflare dashboard, open **Workers & Pages** and select **Create application**.

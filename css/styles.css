@@ -90,7 +90,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .site-nav a { display: block; padding-block: 0.7rem; text-decoration: none; }
 .theme-toggle, .palette-open {
   min-height: 2.75rem; padding: 0.4rem 0.8rem;
-  background: none; border: 1px solid var(--control);
+  background: none; border: 1px solid var(--control); white-space: nowrap;
 }
 .palette-open kbd { font: inherit; color: var(--muted); }
 .theme-toggle:hover, .palette-open:hover { border-color: var(--accent); color: var(--accent); }
@@ -114,7 +114,9 @@ h1 {
 }
 h1 [data-line] { display: block; }
 h1 [data-line] + [data-line] { color: var(--accent); }
-.role { max-width: 24ch; font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.35; font-weight: 500; text-wrap: balance; }
+/* The box fits the full list, so nothing below moves when it becomes one role at a time. */
+.role { font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.35; font-weight: 500; text-wrap: balance; }
+.role-now { display: block; width: max-content; transform-origin: center; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
 .button {
   display: inline-flex; align-items: center; min-height: 3rem;
@@ -191,6 +193,33 @@ h2 { font: 800 clamp(3.25rem, 6vw, 5.5rem)/0.95 var(--display); text-transform: 
 h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
 .statement { max-width: 36ch; font-size: clamp(1.25rem, 2.3vw, 1.875rem); line-height: 1.5; text-wrap: pretty; }
 
+/* ---------- Forms: the name and one symbol per section ----------
+   These are real text and SVG. While the particles run they stand in for them. */
+.form { display: block; width: auto; height: clamp(12rem, 27vw, 24rem); margin-top: clamp(2rem, 4vw, 3.5rem); overflow: visible; }
+.form path { fill: var(--text); }
+.form .hot { fill: var(--accent); }
+.form-type { width: max-content; height: auto; color: var(--accent); font: 800 clamp(12rem, 27vw, 24rem)/1 var(--display); }
+@media (min-width: 56.01rem) {
+  /* Projects: the symbol stands beside the title, above the cards. */
+  .section-wide .section-head { display: grid; grid-template: 1fr auto / 1fr auto; align-items: end; }
+  .section-wide .form { grid-area: 1 / 2 / 3; margin-top: 0; }
+  /* Contact: the last symbol is the largest. The title sits level with its top, the address with its foot. */
+  #contact { grid-template: auto auto 1fr / minmax(0, 1fr) auto; row-gap: 0; }
+  #contact .section-head { display: contents; }
+  #contact .section-body { grid-area: 3 / 1; align-self: end; margin-top: 2.5rem; }
+  #contact .form { grid-area: 1 / 2 / 4; margin: 0; font-size: clamp(20rem, 38vw, 34rem); line-height: 0.9; }
+}
+.particles { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; visibility: hidden; }
+@media screen {
+  [data-particles="live"] .particles { visibility: visible; }
+  [data-particles="live"] [data-form] { opacity: 0; touch-action: pan-y pinch-zoom; } /* sideways swipes play, up and down scrolls */
+  /* While its flakes are elsewhere, a form shows the outline they will land in. */
+  [data-particles="live"] [data-empty] { opacity: 1; }
+  [data-particles="live"] [data-empty], [data-particles="live"] [data-empty] [data-line] { color: transparent; -webkit-text-stroke: 1px var(--line); }
+  [data-particles="live"] [data-empty] path { fill: none; stroke: var(--line); vector-effect: non-scaling-stroke; }
+}
+@media (pointer: coarse) { [data-particles="live"] [data-form] { -webkit-user-select: none; user-select: none; } }
+
 /* ---------- Experience ---------- */
 .entry {
   position: relative;
@@ -259,19 +288,6 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
 .site-footer time { color: var(--text); font-variant-numeric: tabular-nums; }
 
 /* ---------- Motion ---------- */
-.boot { display: none; }
-[data-boot] .boot {
-  position: fixed; inset: 0; z-index: 30;
-  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 2rem;
-  padding: clamp(2rem, 12vh, 7rem) var(--gutter) 2rem;
-  background: var(--bg);
-  font-size: clamp(1rem, 2.6vw, 1.75rem);
-  animation: boot-failsafe 1ms 4s forwards; /* never trap anyone if the script fails */
-}
-.boot .button { font-size: 1rem; }
-.caret { display: inline-block; width: 0.6em; height: 1.1em; margin-left: 0.1em; vertical-align: text-bottom; background: var(--accent); }
-@keyframes boot-failsafe { to { visibility: hidden; } }
-
 .progress { position: absolute; inset: auto 0 -1px; height: 2px; overflow: hidden; }
 .progress span { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 
@@ -283,17 +299,6 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
 }
 .site-nav a[aria-current]::after { transform: none; }
 
-.hero { position: relative; isolation: isolate; }
-.network { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
-h1 { position: relative; }
-h1.is-rolling [data-line] { color: transparent; }
-.reels { position: absolute; inset: 0; }
-.reel { position: absolute; overflow: hidden; text-align: center; }
-.reel span { display: block; white-space: pre; will-change: transform; }
-
-.role-stage { display: grid; }
-.role-item { grid-area: 1 / 1; opacity: 0; }
-.role-item.is-current { opacity: 1; }
 .motion-toggle { min-height: 3rem; padding: 0; background: none; border: 0; color: var(--muted); font-size: 0.875rem; text-decoration: underline; text-underline-offset: 0.25em; }
 .motion-toggle:hover { color: var(--accent); }
 
@@ -325,8 +330,14 @@ h1.is-rolling [data-line] { color: transparent; }
 }
 
 /* ---------- Smaller screens ---------- */
+@media (max-width: 64rem) {
+  .site-header, .site-nav ul { gap: 1rem; }
+  .palette-open kbd { display: none; } /* phones and tablets have no Ctrl key */
+}
 @media (max-width: 56rem) {
   .section, .hero { grid-template-columns: minmax(0, 1fr); }
+  .role { max-width: 24ch; min-height: 2.7em; }
+  .role-now { font-size: 1.4em; line-height: 1.93; } /* one large line in the space of two */
   .hero { min-height: 0; }
   .card, .card:nth-child(4n + 2), .card:nth-child(4n + 3) { grid-column: 1 / -1; }
 }
@@ -334,7 +345,6 @@ h1.is-rolling [data-line] { color: transparent; }
   :root { --header: 6.5rem; }
   .site-header { flex-wrap: wrap; gap: 0 1rem; justify-content: space-between; padding-top: 0.4rem; }
   .palette-open { margin-left: auto; }
-  .palette-open kbd { display: none; } /* no Ctrl key on a phone */
   .site-nav { order: 3; width: 100%; margin: 0; }
   .site-nav ul { justify-content: space-between; gap: 0.25rem; }
   .site-nav a { font-size: 0.8125rem; }

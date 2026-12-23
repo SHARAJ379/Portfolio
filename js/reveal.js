@@ -20,7 +20,7 @@ const rise = (distance, step) => (element, order) => element.animate(
 );
 
 export function initReveals() {
-  whenSeen(".section-head, .statement, .highlight", rise(32, 0));
+  whenSeen(".section-head .command, h2, .statement, .highlight", rise(32, 0));
   whenSeen(".entry-main", rise(40, 140));
   whenSeen(".card", rise(72, 110));
   whenSeen(".chips", (list) => {

@@ -1,5 +1,5 @@
 import { currentTheme, setTheme, toggleTheme } from "./theme.js";
-import { scrambleName } from "./hero.js";
+import { shake } from "./particles/index.js";
 import { goTo } from "./navigate.js";
 
 const EMAIL = "sharajrsudp@gmail.com";
@@ -50,7 +50,7 @@ const COMMANDS = {
   clear: { about: "empty the terminal", run: () => null },
   whoami: { run: () => [text("#name").replace(/\s+/g, " ")] },
   sudo: { run: () => {
-    scrambleName();
+    shake();
     return ["guest is not in the sudoers file. This incident will be reported to Sharaj."];
   } },
 };
