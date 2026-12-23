@@ -333,10 +333,18 @@ h1.is-rolling [data-line] { color: transparent; }
 @media (max-width: 48rem) {
   :root { --header: 6.5rem; }
   .site-header { flex-wrap: wrap; gap: 0 1rem; justify-content: space-between; padding-top: 0.4rem; }
-  .palette-open { display: none; } /* phones get the full nav row instead */
+  .palette-open { margin-left: auto; }
+  .palette-open kbd { display: none; } /* no Ctrl key on a phone */
   .site-nav { order: 3; width: 100%; margin: 0; }
   .site-nav ul { justify-content: space-between; gap: 0.25rem; }
   .site-nav a { font-size: 0.8125rem; }
   .hero { padding-top: 2.5rem; }
   .entry { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 24rem) {
+  .site-header { column-gap: 0.5rem; }
+  .theme-toggle, .palette-open { padding-inline: 0.5rem; }
+}
+@media (max-width: 22rem) {
+  .brand span { display: none; }
 }
