@@ -8,6 +8,7 @@ import { initReveals } from "./reveal.js";
 import { initCards } from "./cards.js";
 import { initTerminal } from "./terminal.js";
 import { initPalette } from "./palette.js";
+import { initParticles } from "./particles/index.js";
 
 initTheme();
 initClock();
@@ -19,3 +20,4 @@ initReveals();
 initCards();
 initTerminal();
 initPalette();
+initParticles();
