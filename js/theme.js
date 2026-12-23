@@ -14,7 +14,7 @@ export const toggleTheme = () => setTheme(currentTheme() === "dark" ? "light" : 
 function render() {
   const theme = currentTheme();
   document.querySelector('meta[name="theme-color"]').content = BAR_COLOR[theme];
-  document.querySelector("[data-theme-toggle]").textContent = theme === "dark" ? "Light theme" : "Dark theme";
+  document.querySelector("[data-theme-toggle]").firstChild.data = theme === "dark" ? "Light" : "Dark";
 }
 
 export function initTheme() {

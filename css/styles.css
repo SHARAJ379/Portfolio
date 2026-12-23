@@ -37,6 +37,11 @@
   --mono: "IBM Plex Mono", "Mono Fallback", monospace;
   --gutter: clamp(1rem, 4vw, 4rem);
   --header: 4rem;
+
+  /* Text sizes, from phone to desktop. The body's 16px is the smallest; section titles are 52 to 88px. */
+  --size-m: clamp(1.0625rem, 0.95rem + 0.45vw, 1.25rem); /* 17 to 20: text to read first */
+  --size-l: clamp(1.375rem, 1.1rem + 1.2vw, 2.125rem);   /* 22 to 34: lead text, group titles */
+  --size-xl: clamp(2.125rem, 1.6rem + 2.1vw, 3.5rem);    /* 34 to 56: roles, project names */
 }
 
 /* The terminal and the "Go to" menu are dark in both themes. */
@@ -90,7 +95,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .skip-link:hover { color: var(--on-accent); }
 .skip-link:focus { transform: none; }
 
-.command { color: var(--muted); font-size: 0.9375rem; }
+.command { color: var(--muted); }
 .command::before { content: "$ "; color: var(--accent); }
 
 /* ---------- Header ---------- */
@@ -101,7 +106,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding-inline: var(--gutter);
   background: var(--bg);
   border-bottom: 1px solid var(--line);
-  font-size: 0.875rem;
 }
 .brand { font-weight: 600; text-decoration: none; padding-block: 0.6rem; }
 .brand span { color: var(--accent); }
@@ -136,7 +140,7 @@ h1 {
 h1 [data-line] { display: block; }
 h1 [data-line] + [data-line] { color: var(--accent); }
 /* The box fits the full list, so nothing below moves when it becomes one role at a time. */
-.role { font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.35; font-weight: 500; text-wrap: balance; }
+.role { font-size: clamp(1.25rem, 2.3vw, 2.125rem); line-height: 1.35; font-weight: 500; text-wrap: balance; }
 .role-now { display: block; width: max-content; transform-origin: center; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
 .button {
@@ -148,9 +152,9 @@ h1 [data-line] + [data-line] { color: var(--accent); }
 .button-primary { background: var(--accent); color: var(--on-accent); }
 .button:hover { background: var(--text); color: var(--bg); }
 
-.terminal { background: var(--panel); border: 1px solid var(--line); font-size: 0.9375rem; }
-.terminal-bar { padding: 0.5rem 1rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 0.8125rem; }
-.terminal-body { height: 13rem; padding: 1rem; overflow-y: auto; overscroll-behavior: contain; }
+.terminal { background: var(--panel); border: 1px solid var(--line); }
+.terminal-bar { padding: 0.5rem 1rem; border-bottom: 1px solid var(--line); color: var(--muted); }
+.terminal-body { height: 13rem; padding: 0.75rem 1rem; overflow-y: auto; overscroll-behavior: contain; }
 .terminal-body:focus-visible { outline-offset: -3px; }
 .terminal-body .command { color: var(--text); }
 .terminal-body p + .command { margin-top: 0.75rem; }
@@ -166,7 +170,7 @@ h1 [data-line] + [data-line] { color: var(--accent); }
 }
 .terminal-form input::placeholder, .palette input::placeholder { color: var(--muted); opacity: 1; }
 .terminal-keys { display: flex; border-top: 1px solid var(--line); }
-.terminal-keys button { flex: 1 1 auto; min-height: 2.75rem; padding: 0 0.25rem; background: none; border: 0; border-left: 1px solid var(--line); font-size: 0.875rem; }
+.terminal-keys button { flex: 1 1 auto; min-height: 2.75rem; padding: 0 0.25rem; background: none; border: 0; border-left: 1px solid var(--line); }
 .terminal-keys button:first-child { border-left: 0; }
 .terminal-keys button:hover { color: var(--accent); }
 .terminal-keys button:focus-visible { outline-offset: -3px; }
@@ -177,6 +181,7 @@ h1 [data-line] + [data-line] { color: var(--accent); }
   h1 { grid-row: 1; font-size: clamp(5.5rem, min(22vw, 33svh), 21rem); }
   .hero-intro { grid-row: 2; }
   .terminal { grid-row: 1 / 3; grid-column: 2; }
+  .terminal-body { height: clamp(11rem, min(20vw, 30vh), 13rem); } /* never covers the first name line */
 }
 
 /* ---------- Command palette ---------- */
@@ -191,13 +196,13 @@ h1 [data-line] + [data-line] { color: var(--accent); }
   background: var(--soft); border: 0; border-bottom: 1px solid var(--line); color: var(--text); font: 400 1.125rem/1.4 var(--mono);
 }
 .palette input:focus-visible, .palette button:focus-visible { outline-offset: -3px; }
-.palette ul { max-height: min(22rem, 50vh); overflow-y: auto; }
+.palette ul { max-height: 50vh; max-height: min(37rem, 88dvh - 8.5rem); overflow-y: auto; }
 .palette li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 1.25rem; cursor: pointer; }
-.palette li span { color: var(--muted); font-size: 0.875rem; }
+.palette li span { color: var(--muted); }
 .palette li[aria-selected="true"], .palette li[aria-selected="true"] span { background: var(--accent); color: var(--on-accent); }
 .palette p:not(:empty) { padding: 0.7rem 1.25rem; }
 .palette form { border-top: 1px solid var(--line); }
-.palette form button { min-height: 2.75rem; padding: 0 1.25rem; background: none; border: 0; color: var(--muted); font-size: 0.875rem; }
+.palette form button { min-height: 2.75rem; padding: 0 1.25rem; background: none; border: 0; color: var(--muted); }
 .palette form button:hover { color: var(--accent); }
 
 /* ---------- Sections ---------- */
@@ -213,8 +218,8 @@ h1 [data-line] + [data-line] { color: var(--accent); }
 .section-head .command::before { color: var(--second-text); }
 .section-head { align-self: start; }
 h2 { font: 800 clamp(3.25rem, 6vw, 5.5rem)/0.95 var(--display); text-transform: uppercase; margin-top: 0.5rem; }
-h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
-.statement { max-width: 36ch; font-size: clamp(1.25rem, 2.3vw, 1.875rem); line-height: 1.5; text-wrap: pretty; }
+h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
+.statement { max-width: 36ch; font-size: var(--size-l); line-height: 1.45; text-wrap: pretty; }
 
 /* ---------- Forms: the name and one symbol per section ----------
    These are real text and SVG. While the particles run they stand in for them. */
@@ -263,13 +268,14 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
 }
 .entry.is-present::after { background: var(--second); border-color: var(--second); }
 .entry-dates { color: var(--muted); }
-.entry-main h3 { margin-top: -0.05rem; }
+.entry-main h3 { margin-top: -0.1em; font: 800 var(--size-xl)/1 var(--display); text-transform: uppercase; text-wrap: balance; }
+.entry-org { margin-top: 0.5rem; font-size: var(--size-m); font-weight: 500; }
 .entry-meta { max-width: 56ch; color: var(--muted); }
 .entry-description { max-width: 60ch; margin-top: 0.5rem; }
 .highlight { padding: 1.5rem; background: var(--second); color: var(--on-second); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-.tags li { padding: 0.15rem 0.6rem; border: 1px solid var(--line); font-size: 0.875rem; }
+.tags li { padding: 0.15rem 0.6rem; border: 1px solid var(--line); }
 
 /* ---------- Projects ---------- */
 .projects { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; }
@@ -285,9 +291,9 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
 .card-art { width: 100%; max-width: 20rem; height: auto; margin-bottom: 2rem; fill: none; stroke: var(--control); stroke-width: 2; overflow: visible; }
 .card-art text { fill: var(--text); stroke: none; font: 500 18px var(--mono); text-anchor: middle; }
 .card-art .hot { stroke: var(--accent); }
-.card h3 { font: 800 clamp(2.25rem, 4vw, 3.25rem)/1 var(--display); text-transform: uppercase; }
-.pitch { max-width: 46ch; margin-top: 0.75rem; font-size: 1.0625rem; font-weight: 500; }
-.detail { max-width: 60ch; margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; }
+.card h3 { font: 800 var(--size-xl)/1 var(--display); text-transform: uppercase; }
+.pitch { max-width: 46ch; margin-top: 0.75rem; font-size: var(--size-m); line-height: 1.5; font-weight: 500; }
+.detail { max-width: 60ch; margin-top: 0.75rem; color: var(--muted); }
 .card-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: auto; padding-top: 1.25rem; }
 .card-links a, .private { display: inline-block; padding-block: 0.6rem; font-weight: 500; }
 .card-links a { color: var(--accent); }
@@ -296,9 +302,10 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
 
 /* ---------- Stack ---------- */
 .stack { display: grid; gap: 2.5rem; }
+.stack-group h3 { font-size: var(--size-l); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
 /* The filled state is the resting state; js/reveal.js sweeps it in. */
-.chips li { position: relative; isolation: isolate; padding: 0.6rem 1.1rem; background: var(--panel); border: 1px solid var(--line); font-size: 1.0625rem; }
+.chips li { position: relative; isolation: isolate; padding: 0.6rem 1.1rem; background: var(--panel); border: 1px solid var(--line); font-size: var(--size-m); }
 
 /* ---------- Contact and footer ---------- */
 .email { font: 800 clamp(2.25rem, 6vw, 5rem)/1.05 var(--display); text-decoration-thickness: 0.05em; text-underline-offset: 0.12em;
@@ -308,7 +315,7 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
 .site-footer {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem;
   padding: 1.5rem var(--gutter); border-top: 1px solid var(--line);
-  color: var(--muted); font-size: 0.875rem;
+  color: var(--muted);
 }
 .site-footer time { color: var(--text); font-variant-numeric: tabular-nums; }
 
@@ -329,7 +336,7 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
 }
 .site-nav a[aria-current]::after { transform: none; }
 
-.motion-toggle { min-height: 3rem; padding: 0; background: none; border: 0; color: var(--muted); font-size: 0.875rem; text-decoration: underline; text-underline-offset: 0.25em; }
+.motion-toggle { min-height: 3rem; padding: 0; background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 0.25em; }
 .motion-toggle:hover { color: var(--accent); }
 
 .entry-line {
@@ -360,11 +367,17 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
 }
 
 /* ---------- Smaller screens ---------- */
-@media (max-width: 64rem) {
+@media (max-width: 72rem) {
   .site-header, .site-nav ul { gap: 1rem; }
   .palette-open kbd { display: none; } /* phones and tablets have no Ctrl key */
 }
 @media (max-width: 56rem) {
+  /* One row. The sections move into the "Go to" menu. */
+  :root { --header: 3.5rem; }
+  .site-header { gap: 0.5rem; }
+  .site-nav { display: none; }
+  .palette-open { margin-left: auto; }
+  .theme-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* still read out */
   .section, .hero { grid-template-columns: minmax(0, 1fr); }
   .role { max-width: 24ch; min-height: 2.7em; }
   .role-now { font-size: 1.4em; line-height: 1.93; } /* one large line in the space of two */
@@ -372,18 +385,7 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
   .card, .card:nth-child(4n + 2), .card:nth-child(4n + 3) { grid-column: 1 / -1; }
 }
 @media (max-width: 48rem) {
-  :root { --header: 6.5rem; }
-  .site-header { flex-wrap: wrap; gap: 0 1rem; justify-content: space-between; padding-top: 0.4rem; }
-  .palette-open { margin-left: auto; }
-  .site-nav { order: 3; width: 100%; margin: 0; }
-  .site-nav ul { justify-content: space-between; gap: 0.25rem; }
-  .site-nav a { font-size: 0.8125rem; }
-  .hero { padding-top: 2.5rem; }
   .entry { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 24rem) {
-  .site-header { column-gap: 0.5rem; }
-  .theme-toggle, .palette-open { padding-inline: 0.5rem; }
 }
 @media (max-width: 22rem) {
   .brand span { display: none; }

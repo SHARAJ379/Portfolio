@@ -52,7 +52,7 @@
   <link rel="preload" href="fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
   <!-- Controls that need JavaScript take up their space from the start, so nothing shifts. -->
-  <noscript><style>.terminal-form, .terminal-keys, .palette-open, .theme-toggle, .motion-toggle { display: none; }</style></noscript>
+  <noscript><style>.terminal-form, .terminal-keys, .palette-open, .theme-toggle, .motion-toggle { display: none; } .site-header { position: static; flex-wrap: wrap; } .site-nav { display: block; } .site-nav ul { flex-wrap: wrap; row-gap: 0; }</style></noscript>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -72,7 +72,7 @@
       </ul>
     </nav>
     <button class="palette-open" type="button" aria-haspopup="dialog" data-palette-open>Go to <kbd>Ctrl K</kbd></button>
-    <button class="theme-toggle" type="button" data-theme-toggle>Light theme</button>
+    <button class="theme-toggle" type="button" data-theme-toggle>Light<span> theme</span></button>
   </header>
 
   <main id="main" tabindex="-1">
@@ -126,7 +126,7 @@
         </svg>
       </div>
       <div class="section-body">
-        <p class="statement">I'm a B.Tech CSE (AI/ML) student at Intellipaat School of Technology (IST) with <span class="nowrap">S-VYASA</span> Deemed University, in the inaugural batch of 2025-29. I'm based in Bangalore, India.</p>
+        <p class="statement">I'm a B.Tech CSE (AI/ML) student at Intellipaat School of Technology (IST) with <span class="nowrap">S-VYASA</span> Deemed University, in the inaugural batch of <span class="nowrap">2025-29</span>. I'm based in Bangalore, India.</p>
       </div>
     </section>
 
