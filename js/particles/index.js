@@ -90,7 +90,7 @@ export function initParticles() {
   const readColors = () => {
     const style = getComputedStyle(root);
     const color = (name) => [1, 3, 5].map((i) => parseInt(style.getPropertyValue(name).trim().slice(i, i + 2), 16) / 255);
-    colors = { uInk: color("--text"), uAccent: color("--accent"), uGround: color("--bg") };
+    colors = { uInk: color("--text"), uAccent: color("--accent"), uFast: color("--flake-fast"), uGround: color("--bg") };
   };
 
   // ---------- The loop ----------

@@ -26,6 +26,8 @@ The name and each section's symbol are ordinary text and SVG, marked `data-form`
 
 To change a symbol, edit its SVG. Paths with `class="hot"` use the accent colour.
 
+Flakes take on colour with their speed: from the text colour through the accent to `--flake-fast`, which is set beside the forms in `css/styles.css`.
+
 ## Deploy to Cloudflare Pages (main option)
 
 1. In the Cloudflare dashboard, open **Workers & Pages** and select **Create application**.

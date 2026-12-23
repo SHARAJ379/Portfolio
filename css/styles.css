@@ -195,6 +195,8 @@ h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
 
 /* ---------- Forms: the name and one symbol per section ----------
    These are real text and SVG. While the particles run they stand in for them. */
+:root { --flake-fast: #ffa000; } /* a flake at full speed */
+[data-theme="dark"] { --flake-fast: #ff6e95; }
 .form { display: block; width: auto; height: clamp(12rem, 27vw, 24rem); margin-top: clamp(2rem, 4vw, 3.5rem); overflow: visible; }
 .form path { fill: var(--text); }
 .form .hot { fill: var(--accent); }
