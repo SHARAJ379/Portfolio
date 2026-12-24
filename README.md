@@ -1,103 +1,88 @@
-# Portfolio
+<div align="center">
 
-Personal portfolio of Sharaj R Shetty. Plain HTML, CSS and vanilla JavaScript, with no build step.
+# Sharaj R Shetty | Portfolio
 
-**Live: https://sharajshetty.vercel.app/**
+A name made of particles, a working terminal, and four projects you can try on the page.<br>
+Plain HTML, CSS and JavaScript, with no build step.
 
-[![The top of the site: the name in particles, beside a working terminal](docs/screenshot.jpg)](https://sharajshetty.vercel.app/)
+[![Live site](https://img.shields.io/badge/live-sharajshetty.vercel.app-ff5a3c?style=flat-square&labelColor=17181a)](https://sharajshetty.vercel.app/)
+[![Release](https://img.shields.io/github/v/release/SHARAJ379/Portfolio?style=flat-square&labelColor=17181a&color=1d49c9)](https://github.com/SHARAJ379/Portfolio/releases)
+![Build step: none](https://img.shields.io/badge/build_step-none-d8cdb4?style=flat-square&labelColor=17181a)
 
-Each of the four projects has a small demo that runs in the page. [CHANGELOG.md](CHANGELOG.md) lists every feature with its pull request.
+<a href="https://sharajshetty.vercel.app/">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/screenshot-light.jpg">
+    <img src="docs/screenshot.jpg" alt="The top of the site: the name in particles, beside a working terminal">
+  </picture>
+</a>
+
+</div>
+
+## Try the projects
+
+Each project window on the site has a "Try it" button that runs a small demo.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/demo-chameleon.jpg" alt="Chameleon demo: a 1.2 MB PNG turned into a 165 KB JPG"><br>
+      <b><a href="https://github.com/SHARAJ379/Chameleon">Chameleon</a></b><br>
+      Turn an image into JPG or WebP in the browser. Nothing is uploaded.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/demo-launch-doctor.png" alt="Launch Doctor demo: a made-up bad page gets an F"><br>
+      <b><a href="https://github.com/SHARAJ379/Launch-Doctor">Launch Doctor</a></b><br>
+      Run eight real checks on the page and get a grade.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/demo-twin.png" alt="Twin demo: copy A answers 200 and copy B answers 401"><br>
+      <b><a href="https://github.com/SHARAJ379/Twin">Twin</a></b><br>
+      See two copies of one app disagree about who is logged in.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/demo-bordermesh.png" alt="BorderMesh demo: tampering found at record 2"><br>
+      <b>BorderMesh</b> (private repo)<br>
+      Change one record and watch every later SHA-256 link break.
+    </td>
+  </tr>
+</table>
+
+## What else is in it
+
+- **Particles that react.** The flakes follow your cursor or finger, and form a new symbol for each section as you scroll.
+- **A real terminal.** Type `help` to start, or press <kbd>Ctrl</kbd> <kbd>K</kbd> for the "Go to" menu.
+- **Its own history as the background.** The faint lines are a Git graph of this repo's merged pull requests.
+- **Two themes.** Warm paper or charcoal, and the new one spreads as a circle from its button.
+- **Calm when you want it.** "Pause motion" stops the animation, and the site respects your reduced motion setting.
 
 ## Run it locally
 
-From the repo root:
-
 ```bash
+git clone https://github.com/SHARAJ379/Portfolio.git
+cd Portfolio
 python -m http.server 8000
 ```
 
 Then open http://localhost:8000. Use a server rather than opening the file directly, because browsers block ES modules on `file://`.
 
-## Colours
+## Find your way around
 
-The palette is Paper and Ink. The light theme is warm paper with red and blue, the dark one is charcoal with red and sand. Both themes are set at the top of `css/styles.css`, where a comment says what each colour is for. The page's background colour is also written in two places CSS cannot reach: the `theme-color` line in `index.html` and `BAR_COLOR` in `js/theme.js`, which tint the browser's address bar.
-
-## The particle name
-
-The name and each section's symbol are ordinary text and SVG, marked `data-form` in `index.html`. `js/particles/` traces them, and a WebGL2 canvas of flakes stands in for them while it runs. Without WebGL, with reduced motion, in a background tab or after "Pause motion", visitors see the originals.
-
-| File in `js/particles/` | What it does |
+| Path | What is there |
 |---|---|
-| `index.js` | starts, stops and follows the scroll position |
-| `forms.js` | turns text or SVG into flakes |
-| `shaders.js`, `engine.js` | the physics and the drawing, on the graphics card |
-| `input.js` | cursor, touch and taps |
-| `words.js` | finds the words with open ground behind them; the drawing leaves flakes out there |
-| `quality.js` | steps down when frames run slow |
+| `index.html` | the page and all its text |
+| `css/` | the styles, with one extra file per demo |
+| `js/` | one small module per feature, started from `main.js` |
+| `js/particles/` | the WebGL2 particles |
+| `js/background/` | the Git graph behind the page |
+| `js/demos/` | the four project demos |
+| `data/pulls.json` | the pull requests the graph draws |
 
-To change a symbol, edit its SVG. Paths with `class="hot"` use the accent colour.
+[**Maintaining the site**](docs/MAINTAINING.md) covers colours, particles, adding a demo and hosting. The [**changelog**](CHANGELOG.md) lists every feature with its pull request.
 
-Flakes take on colour with their speed: from the text colour through the accent to `--flake-fast`, which is set beside the forms in `css/styles.css`.
+## Contact
 
-## The graph behind the page
+[Website](https://sharajshetty.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/sharajrshetty) · [GitHub](https://github.com/SHARAJ379)
 
-The faint lines behind the page are the history of this site. Every dot is a merged pull request, and pull requests that were open at the same time run side by side. The page reads them from `data/pulls.json` and never calls GitHub. `js/background/` lays the lines through the empty parts of the page, so a changed layout needs no change there.
-
-After merging pull requests, refresh the file from the repo root in Git Bash, with the [GitHub CLI](https://cli.github.com) signed in, and commit it:
-
-```bash
-gh pr list --state merged --limit 500 --json number,title,url,createdAt,mergedAt > data/pulls.json
-```
-
-Do not edit the file by hand: it should hold exactly what GitHub returned. (Windows PowerShell can save it in an encoding that browsers cannot read, so use Git Bash there.)
-
-## The demos in the project windows
-
-A project window with `data-demo="name"` in `index.html` gets a "Try it" button. Pressing it loads `js/demos/name.js` and `css/demo-name.css` and shows the demo in place of the picture. `js/demos.js` lets one demo run at a time and tells it to stop when its window leaves the screen.
-
-A demo exports `open(box)`. It fills `box` and returns `stop()`, which ends whatever is moving, and `close()`, which cleans up.
-
-The BorderMesh demo needs https or `localhost`, because browsers offer `crypto.subtle` only there. Elsewhere it shows a message.
-
-## Where it is hosted
-
-The main address is https://sharajshetty.vercel.app/, on Vercel's free Hobby plan. The project `sharajshetty` is linked to this repo, so every merge to `main` deploys by itself.
-
-To set it up again, import the repo in Vercel with these settings:
-
-| Setting | Value |
-|---|---|
-| Production branch | `main` |
-| Framework preset | Other |
-| Build, install and output settings | leave blank |
-| Root directory | the repo root |
-| Environment variables | none |
-
-`.vercelignore` lists the files visitors don't need, such as the changelog.
-
-### The copy on GitHub Pages
-
-The site also runs at https://sharaj379.github.io/Portfolio/. Its canonical link points search engines to the main address. In the repo on GitHub, **Settings** > **Pages** is set to **Deploy from a branch**, with `main` and `/ (root)`.
-
-Every path in the site is relative, so it works both at a domain root and under `/Portfolio/`.
-
-## Change the site address
-
-Search engines and link previews need the main address written out in full, so it appears in four files:
-
-- `index.html`, in the block marked `SITE ADDRESS` (canonical link, `og:url`, `og:image`, JSON-LD `url`)
-- `sitemap.xml`
-- `robots.txt`
-- `js/demos/border-mesh.js`, in the link shown on a page opened over plain http
-
-To move the site, replace the address in those files and in this README, keeping the `/` at the end.
-
-## After deploying
-
-- Open the site on a phone and try the terminal, the "Go to" menu and the theme button.
-- Paste the address into a LinkedIn or WhatsApp message to check the preview image.
-- Search engines read `robots.txt` only at the root of a domain, so the one on GitHub Pages is ignored.
-
-## Fonts
-
-Big Shoulders Display and IBM Plex Mono are served from `fonts/`, under the SIL Open Font License included there.
+<sub>Fonts: Big Shoulders Display and IBM Plex Mono, under the SIL Open Font License in <a href="fonts/">fonts/</a>.</sub>
