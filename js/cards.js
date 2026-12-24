@@ -20,7 +20,7 @@ export function initCards() {
       const x = point.x - box.left;
       const y = point.y - box.top;
       spot.style.transform = `translate(${x}px, ${y}px)`;
-      card.style.transform = `perspective(${Math.max(900, box.height * 1.6)}px) rotateX(${(0.5 - y / box.height) * TILT}deg) rotateY(${(x / box.width - 0.5) * TILT}deg)`;
+      card.style.transform = `perspective(900px) rotateX(${(0.5 - y / box.height) * TILT}deg) rotateY(${(x / box.width - 0.5) * TILT}deg)`;
     };
     const reset = () => {
       box = undefined;

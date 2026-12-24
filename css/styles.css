@@ -325,66 +325,51 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 .tags li { padding: 0.15rem 0.6rem; border: 1px solid var(--line); }
 
-/* ---------- Projects: one block of colour per project ----------
-   --card and --ink are its colours, --tag a tone between them. --pop stands out in its picture.
-   .card-stage holds the picture now and will hold the demo of the project: it grows with what is in it. */
-.projects { display: grid; gap: clamp(1rem, 1.8vw, 1.75rem); }
+/* ---------- Projects: four equal app windows ----------
+   Text always sits on the panel. The only colour is in .card-stage, which holds a picture now and
+   will run the demo of the project: it grows if the demo needs more room. */
+.projects { display: grid; gap: clamp(1.25rem, 2vw, 2rem); }
 .card {
-  --card: var(--accent); --ink: var(--on-accent); --pop: var(--second); --on-pop: var(--on-second);
-  --tag: color-mix(in srgb, var(--card), #000 12%);
-  --pad: clamp(1.25rem, 2.6vw, 2.75rem);
   position: relative; isolation: isolate; overflow: clip;
   display: flex; flex-direction: column;
-  background: var(--card); color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line);
 }
-#launch-doctor { --card: var(--second); --ink: var(--on-second); }
-#twin { --card: var(--text); --ink: var(--bg); }
-#bordermesh { --card: var(--panel); --ink: var(--text); }
-#twin, #bordermesh { --pop: var(--accent); --on-pop: var(--on-accent); }
-[data-theme="dark"] #bordermesh { --card: var(--soft); }
-[data-theme="light"] #chameleon { --shine: #fff1; } /* little, so the words on it stay readable */
-[data-theme="dark"] #bordermesh, [data-theme="light"] #twin { --tag: color-mix(in srgb, var(--card), #fff 12%); }
-.card :focus-visible { outline-color: var(--ink); }
-.card:target { outline: 4px solid var(--second-text); outline-offset: 5px; }
-.card-stage { padding: var(--pad) var(--pad) 0; }
-.card-text { flex: auto; display: flex; flex-direction: column; align-items: flex-start; padding: var(--pad); }
-.card h3 { font: 800 clamp(2.75rem, 5vw, 5rem)/0.95 var(--display); text-transform: uppercase; }
-#chameleon .card-stage { flex: 1 0 17rem; display: grid; padding: 0; } /* the picture takes all the spare room */
-#chameleon .card-text { flex: none; }
-#chameleon h3 { font-size: clamp(3.25rem, 17vw, 4.5rem); }
-#chameleon .pitch { font-size: var(--size-l); line-height: 1.4; }
+.card:target { outline: 3px solid var(--accent); outline-offset: 4px; }
+.window-bar { display: flex; align-items: center; gap: 0.85rem; padding: 0.35rem 1rem; background: var(--soft); color: var(--muted); }
+/* Three dots, drawn flat and in one quiet tone: they are not buttons. */
+.window-dots { width: 0.5rem; height: 0.5rem; margin-right: 1.6rem; border-radius: 50%; background: var(--rail); box-shadow: 0.8rem 0 var(--rail), 1.6rem 0 var(--rail); }
+/* --ground is the colour of the picture, --figure is drawn on it, --pop stands out. */
+.card-stage {
+  --ground: var(--accent); --figure: var(--on-accent); --pop: var(--second); --on-pop: var(--on-second);
+  --edge: clamp(1.25rem, 3vw, 3rem);
+  position: relative; aspect-ratio: 4 / 3; overflow: clip; background: var(--ground);
+}
+#launch-doctor .card-stage, #twin .card-stage { --ground: var(--second); --figure: var(--on-second); --pop: var(--accent); --on-pop: var(--on-accent); }
+#chameleon .card-stage { --edge: 0px; background: none; }
+.card-text { flex: auto; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem, 2vw, 2rem); }
+.card h3 { font: 800 var(--size-xl)/1 var(--display); text-transform: uppercase; }
 @media (min-width: 56.01rem) {
-  .projects { grid-template-columns: 1fr 1fr; }
-  #chameleon, #bordermesh { grid-column: 1 / -1; }
-  #chameleon .card-stage { flex-basis: 26rem; }
-  #chameleon h3 { font-size: clamp(4.5rem, 9.4vw, 10rem); }
-  #bordermesh { display: grid; grid-template-columns: 5fr 7fr; align-items: center; }
-  #bordermesh .card-stage { order: 1; padding: var(--pad); }
+  .projects { grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; }
+  .card-stage { aspect-ratio: 2; }
 }
-@media (min-width: 72.01rem) {
-  .projects { grid-template-columns: 7fr 5fr; }
-  #chameleon { grid-area: 1 / 1 / 3; }
-}
-.card-art { display: block; width: 100%; height: 100%; }
-.card-art .deep { fill: var(--ink); }
-.card-art .tone { fill: var(--card); }
-.card-art .soft { fill: var(--tag); }
+.card-art { position: absolute; inset: var(--edge); width: calc(100% - 2 * var(--edge)); height: calc(100% - 2 * var(--edge)); overflow: visible; }
+.card-art .figure { fill: var(--figure); }
+.card-art .ground { fill: var(--ground); }
+.card-art .shade { fill: color-mix(in srgb, var(--ground), #000 22%); }
 .card-art .pop { fill: var(--pop); }
-.card-art .dark { fill: var(--on-pop); }
-.card-art .pale { fill: #fffaed; }
-.card-art .wire { fill: none; stroke: var(--ink); stroke-width: 9; }
-.card-art .tick { fill: none; stroke: var(--on-pop); stroke-width: 17; }
-.card-art text { fill: var(--ink); font: 800 46px var(--display); }
-.card-art .on-deep { fill: var(--card); }
-.card-art .on-dark { fill: var(--pop); }
 .card-art .on-pop { fill: var(--on-pop); }
-#chameleon text { font-size: clamp(3rem, 6vw, 6rem); }
-.pitch, .detail { text-wrap: pretty; }
-.pitch { max-width: 46ch; margin-top: 0.75rem; font-size: var(--size-m); line-height: 1.5; font-weight: 500; }
-.detail { max-width: 60ch; margin-top: 0.75rem; }
+.card-art .wire { fill: none; stroke: var(--figure); stroke-width: 9; }
+.card-art .tick { fill: none; stroke: var(--on-pop); stroke-width: 13; }
+.card-art text { fill: var(--figure); font: 800 46px var(--display); }
+.card-art .on-figure { fill: var(--ground); }
+#chameleon text { font-size: clamp(2.5rem, 4.4vw, 4.5rem); }
+.pitch { margin-top: 0.75rem; font-size: var(--size-m); line-height: 1.5; font-weight: 500; text-wrap: pretty; }
+.detail { max-width: 60ch; margin-top: 0.75rem; color: var(--muted); text-wrap: pretty; }
 .card-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: auto; padding-top: 1.25rem; }
 .card-links a, .private { display: inline-block; padding-block: 0.6rem; font-weight: 500; }
-.card .tags li { background: var(--tag); }
+.card-links a { color: var(--accent); }
+.card-links a:hover { color: var(--text); }
+.private { color: var(--muted); }
 
 /* ---------- Stack ---------- */
 .stack { display: grid; gap: 2.5rem; }
@@ -427,10 +412,10 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 
 .card-spot {
   position: absolute; z-index: -1; top: -16rem; left: -16rem; width: 32rem; height: 32rem;
-  background: radial-gradient(closest-side, var(--shine, #fff5), transparent);
+  background: radial-gradient(closest-side, var(--soft), transparent);
   opacity: 0; transition: opacity 0.3s; pointer-events: none;
 }
-.card.is-lit .card-spot { opacity: 0.8; }
+.card.is-lit .card-spot { opacity: 0.4; } /* faint, so the words on it stay readable */
 
 .chips li::before, .chips li::after { content: ""; position: absolute; z-index: -1; transform-origin: left; }
 .chips li::before { inset: 0; background: var(--soft); }
