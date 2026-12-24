@@ -19,6 +19,7 @@ const breathe = () => new Promise((resolve) => setTimeout(resolve));
 
 let shakeForm = () => {};
 export const shake = () => shakeForm();
+export let lastFlight = -Infinity; // ms, when flakes were last on their way from form to form
 
 export function initParticles() {
   const canvas = document.querySelector("[data-particle-canvas]");
@@ -118,6 +119,7 @@ export function initParticles() {
     if (scroll) lastScrolled = now;
     if (at.onScreen) lastSeen = now;
     turnDials(at, now - lastScrolled < PAUSE, seconds);
+    if (dials.leave % 1 || dials.join % 1) lastFlight = now;
 
     const shared = {
       uFlip: at.from % 2, uLeave: dials.leave, uJoin: dials.join, uTime: time, uScale: view.scale,

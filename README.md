@@ -32,6 +32,18 @@ To change a symbol, edit its SVG. Paths with `class="hot"` use the accent colour
 
 Flakes take on colour with their speed: from the text colour through the accent to `--flake-fast`, which is set beside the forms in `css/styles.css`.
 
+## The graph behind the page
+
+The faint lines behind the page are the history of this site. Every dot is a merged pull request, and pull requests that were open at the same time run side by side. The page reads them from `data/pulls.json` and never calls GitHub. `js/background/` lays the lines through the empty parts of the page, so a changed layout needs no change there.
+
+After merging pull requests, refresh the file from the repo root in Git Bash, with the [GitHub CLI](https://cli.github.com) signed in, and commit it:
+
+```bash
+gh pr list --state merged --limit 500 --json number,title,url,createdAt,mergedAt > data/pulls.json
+```
+
+Do not edit the file by hand: it should hold exactly what GitHub returned. (Windows PowerShell can save it in an encoding that browsers cannot read, so use Git Bash there.)
+
 ## Deploy to Cloudflare Pages (main option)
 
 1. In the Cloudflare dashboard, open **Workers & Pages** and select **Create application**.
