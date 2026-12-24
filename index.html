@@ -302,19 +302,26 @@
           <path d="m0 40 55 26 55-26v14L55 80 0 54ZM0 60l55 26 55-26v14l-55 26L0 74Z"/>
         </svg>
       </div>
-      <div class="section-body stack">
+      <!-- data-in names the featured projects whose repos use the skill. Only add one that its repo proves. -->
+      <div class="section-body stack" data-stack>
         <div class="stack-group">
           <h3>Languages and data/ML</h3>
-          <ul class="chips"><li>Python</li><li>pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li><li>scikit-learn</li></ul>
+          <ul class="skills"><li data-in="bordermesh">Python</li><li>pandas</li><li data-in="bordermesh">NumPy</li><li>Matplotlib</li><li>Seaborn</li><li data-in="bordermesh">scikit-learn</li></ul>
         </div>
         <div class="stack-group">
           <h3>Web</h3>
-          <ul class="chips"><li>JavaScript</li><li>JSON</li><li>React</li><li>Node.js</li><li>Express</li></ul>
+          <ul class="skills"><li data-in="chameleon">JavaScript</li><li data-in="chameleon launch-doctor twin bordermesh">JSON</li><li data-in="chameleon bordermesh">React</li><li data-in="launch-doctor twin">Node.js</li><li>Express</li></ul>
         </div>
         <div class="stack-group">
           <h3>Database</h3>
-          <ul class="chips"><li>Microsoft SQL Server</li></ul>
+          <ul class="skills"><li>Microsoft SQL Server</li></ul>
         </div>
+        <ul class="used-in" aria-label="Featured projects">
+          <li><a href="#chameleon"><span aria-hidden="true">~/chameleon</span>Chameleon</a></li>
+          <li><a href="#launch-doctor"><span aria-hidden="true">~/launch-doctor</span>Launch Doctor</a></li>
+          <li><a href="#twin"><span aria-hidden="true">~/twin</span>Twin</a></li>
+          <li><a href="#bordermesh"><span aria-hidden="true">~/border-mesh</span>BorderMesh</a></li>
+        </ul>
       </div>
     </section>
 

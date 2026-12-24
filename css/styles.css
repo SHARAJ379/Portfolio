@@ -12,8 +12,8 @@
    Warm paper with red and blue in the light theme, charcoal with red and sand in the dark one.
    Each colour has a job.
    --accent  what to look at or press: surname, links, main button, focus ring
-   --second  what supports it: timeline, banner, chips. --second-text is the same job in small print
-   --panel   a box on the page. --soft is a quieter fill for buttons, tags and chips
+   --second  what supports it: timeline, banner. --second-text is the same job in small print
+   --panel   a box on the page. --soft is a quieter fill for buttons and tags
    --band    the ground behind the projects
    --line    see-through on purpose. Tone tells boxes apart; their borders only show in
              high-contrast mode, which takes the tones away. */
@@ -374,11 +374,37 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 .private { color: var(--muted); }
 
 /* ---------- Stack ---------- */
-.stack { display: grid; gap: 2.5rem; }
-.stack-group h3 { font-size: var(--size-l); }
-.chips { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
-/* The filled state is the resting state; js/reveal.js sweeps it in. */
-.chips li { position: relative; isolation: isolate; padding: 0.6rem 1.1rem; background: var(--panel); border: 1px solid var(--line); font-size: var(--size-m); }
+/* Three layers, like the symbol beside the title. Below them stand the featured projects, which light
+   up with the skill that is picked (js/stack.js) and stay in view while the layers are. */
+#stack { grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 2.5vw, 2.5rem); padding-block: clamp(2.5rem, 4vw, 4rem); }
+#stack .section-head { display: grid; grid-template: 1fr auto / 1fr auto; align-items: end; }
+#stack .form { grid-area: 1 / 2 / 3; height: clamp(7rem, 17vw, 17rem); margin: 0; }
+.stack { display: grid; gap: 4px; }
+.stack-group { padding: clamp(1rem, 1.5vw, 1.5rem) clamp(1rem, 1.7vw, 2rem); background: var(--panel); }
+.stack-group h3 { color: var(--muted); }
+.skills { display: flex; flex-wrap: wrap; gap: 0 0.06em; margin: 0.25rem -0.14em 0; font: 800 clamp(2.25rem, 4.3vw, 6rem)/1 var(--display); }
+.skills > li, .skills button { transition: background-color 0.15s, color 0.15s; }
+.skills > li, .skills button { display: flex; align-items: center; min-height: 2.75rem; padding: 0.04em 0.14em 0.08em; white-space: nowrap; }
+.skills > li:has(button) { padding: 0; }
+.skills button { background: none; border: 0; font: inherit; }
+.skills .is-lit { background: var(--accent); color: var(--on-accent); }
+.skills li.is-lit { background: var(--second); color: var(--on-second); } /* no featured project uses this one */
+.used-in { grid-column: 1 / -1; position: sticky; z-index: 1; bottom: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: var(--bg); }
+.used-in a {
+  position: relative; isolation: isolate; display: block; overflow: clip; padding: 0.75rem clamp(0.75rem, 1.6vw, 1.75rem) 0.9rem; background: var(--soft);
+  font: 800 clamp(1.5rem, 2.3vw, 2.5rem)/1.1 var(--display); text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: color 0.2s;
+}
+.used-in span { display: block; font: 400 1rem/1.6 var(--mono); text-transform: none; }
+.used-in a::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--accent); transform: scaleY(0); transform-origin: bottom; transition: transform 0.25s cubic-bezier(.2,.8,.2,1); }
+.used-in .is-lit { color: var(--on-accent); }
+.used-in .is-lit::before { transform: none; }
+@media (min-width: 56.01rem) {
+  .stack { grid-template-columns: 1fr auto; }
+  .stack-group:first-child { grid-column: 1 / -1; }
+  .stack-group:not(:first-child) .skills { font-size: min(3.75vw, 5.25rem); } /* so that both fill one line */
+}
+@media (max-width: 56rem) { .used-in { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 30rem) { .used-in a { padding-block: 0.35rem 0.5rem; } }
 
 /* ---------- Contact and footer ---------- */
 .email { font: 800 clamp(2.25rem, 6vw, 5rem)/1.05 var(--display); text-decoration-thickness: 0.05em; text-underline-offset: 0.12em;
@@ -411,10 +437,6 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 
 .motion-toggle { min-height: 3rem; padding: 0; background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 0.25em; }
 .motion-toggle:hover { color: var(--accent); }
-
-.chips li::before, .chips li::after { content: ""; position: absolute; z-index: -1; transform-origin: left; }
-.chips li::before { inset: 0; background: var(--soft); }
-.chips li::after { inset: auto 0 0; height: 3px; background: var(--second); }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

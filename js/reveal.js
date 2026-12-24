@@ -23,10 +23,9 @@ export function initReveals() {
   whenSeen(".section-head .command, h2, .statement, .highlight", rise(32, 0));
   whenSeen(".entry-main", rise(40, 140));
   whenSeen(".card", rise(72, 110));
-  whenSeen(".chips", (list) => {
-    [...list.children].forEach((chip, i) => chip.animate(
-      { transform: ["scaleX(0)", "none"] },
-      { pseudoElement: "::before", duration: 600, delay: 150 + i * 90, easing: EASE, fill: "backwards" },
-    ));
-  });
+  // The layers slide in from alternate sides and stack up.
+  whenSeen(".stack-group", (layer, order) => layer.animate(
+    { transform: [`translateX(${[...layer.parentElement.children].indexOf(layer) % 2 ? 48 : -48}px)`, "none"] },
+    { duration: 700, delay: order * 110, easing: EASE, fill: "backwards" },
+  ));
 }
