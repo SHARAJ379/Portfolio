@@ -241,7 +241,9 @@ export function layGraph(pulls, width, height, x, branching) {
         + `V${to - BEND}Q${lane} ${to} ${lane + BEND} ${to}H${x - BEND}Q${x} ${to} ${x} ${to + BEND}`;
       const free = [];
       for (let y = from + turn + EDGE; y < to - BEND - EDGE; y += 4) if ([-EDGE, 0, EDGE].every((by) => cell(lane, y + by) === OPEN)) free.push(y);
-      const y = free[Math.floor(free.length * (i + 1) / (members.length + 1))];
+      // The lanes are close together, so each dot stands well below the one beside it: easy to point at.
+      const lowest = i ? (found.at(-1)?.dot.y ?? 0) + 28 : 0;
+      const y = free.slice(Math.floor(free.length * (i + 1) / (members.length + 1))).find((way) => way >= lowest);
       const across = x - lane;
       if (y) found.push({ path, from: from - BEND, to: to + BEND, dot: { pull, x: lane, y, part: (across + y - from) / (2 * across + to - from) } });
     }
