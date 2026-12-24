@@ -1,0 +1,20 @@
+/* The BorderMesh demo: four records on one chain. The links are the bars between the numbers. */
+[data-demo="border-mesh"] .demo { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 0.5rem; padding: 0.4rem 1rem 0.9rem; background: var(--ground); color: var(--figure); }
+.chain-label { line-height: 1.35; text-wrap: pretty; }
+.chain { display: grid; grid-auto-rows: 1fr; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.chain li { position: relative; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) 4.75rem; min-height: 0; background: var(--figure); color: var(--ground); }
+.chain-number { display: grid; place-items: center; font: 800 1.5rem/1 var(--display); }
+.chain li + li::before { content: ""; position: absolute; left: 0.85rem; bottom: 100%; width: 0.55rem; height: 0.5rem; background: var(--figure); }
+.chain input { min-width: 0; padding: 0; background: none; border: 0; border-bottom: 2px dotted currentcolor; border-radius: 0; margin-block: 0.25rem; color: inherit; font: inherit; font-weight: 500; }
+.chain input:focus-visible { outline: 3px solid var(--pop); outline-offset: 2px; }
+.chain-hash { display: grid; place-items: center; }
+.chain li[data-broken] { background: var(--pop); color: var(--on-pop); }
+.chain li[data-broken] input:focus-visible { outline-color: var(--on-pop); }
+.chain li[data-broken]::before { visibility: hidden; }
+.chain-actions { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; }
+.chain-actions button { flex: none; min-height: 2.75rem; padding: 0 0.75rem; background: var(--figure); border: 0; color: var(--ground); font-weight: 600; }
+.chain-actions button:focus-visible { outline-color: var(--figure); }
+.chain-actions p { line-height: 1.3; font-weight: 600; }
+.chain-off { align-self: center; font-size: var(--size-m); line-height: 1.5; font-weight: 500; }
+.chain-off a { color: inherit; }
+@container (width > 32rem) { .chain-hash { font-size: 1.05rem; } .chain-actions p { font-size: var(--size-m); } }
