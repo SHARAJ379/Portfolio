@@ -2,9 +2,9 @@
 
 Personal portfolio of Sharaj R Shetty. Plain HTML, CSS and vanilla JavaScript, with no build step.
 
-**Live: https://sharaj379.github.io/Portfolio/**
+**Live: https://sharajshetty.vercel.app/**
 
-[![The top of the site: the name in particles, beside a working terminal](docs/screenshot.jpg)](https://sharaj379.github.io/Portfolio/)
+[![The top of the site: the name in particles, beside a working terminal](docs/screenshot.jpg)](https://sharajshetty.vercel.app/)
 
 Each of the four projects has a small demo that runs in the page. [CHANGELOG.md](CHANGELOG.md) lists every feature with its pull request.
 
@@ -59,50 +59,44 @@ A demo exports `open(box)`. It fills `box` and returns `stop()`, which ends what
 
 The BorderMesh demo needs https or `localhost`, because browsers offer `crypto.subtle` only there. Elsewhere it shows a message.
 
-## Deploy to Cloudflare Pages (main option)
+## Where it is hosted
 
-1. In the Cloudflare dashboard, open **Workers & Pages** and select **Create application**.
-2. At the bottom of the page, select **Get started** (or **Continue to Pages**), then **Import an existing Git repository**.
-3. Choose **GitHub**, sign in if asked, pick the `Portfolio` repo and select **Begin setup**.
-4. Fill in the build settings:
+The main address is https://sharajshetty.vercel.app/, on Vercel's free Hobby plan. The project `sharajshetty` is linked to this repo, so every merge to `main` deploys by itself.
 
-   | Setting | Value |
-   |---|---|
-   | Production branch | `main` |
-   | Framework preset | None |
-   | Build command | leave blank |
-   | Build output directory | `/` (the repo root) |
-   | Environment variables | none |
+To set it up again, import the repo in Vercel with these settings:
 
-5. Select **Save and Deploy**. Every push to `main` then deploys again by itself.
-6. Follow "Change the site address" below, because the site ships with the GitHub Pages address.
+| Setting | Value |
+|---|---|
+| Production branch | `main` |
+| Framework preset | Other |
+| Build, install and output settings | leave blank |
+| Root directory | the repo root |
+| Environment variables | none |
 
-Cloudflare now suggests Workers for new static sites, but Pages is still supported.
+`.vercelignore` lists the files visitors don't need, such as the changelog.
 
-## Deploy to GitHub Pages (fallback)
+### The copy on GitHub Pages
 
-1. In the repo on GitHub, open **Settings**, then **Pages**.
-2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-3. Choose the branch `main` and the folder `/ (root)`, then select **Save**.
-4. After a minute or two the site is at https://sharaj379.github.io/Portfolio/.
+The site also runs at https://sharaj379.github.io/Portfolio/. Its canonical link points search engines to the main address. In the repo on GitHub, **Settings** > **Pages** is set to **Deploy from a branch**, with `main` and `/ (root)`.
 
 Every path in the site is relative, so it works both at a domain root and under `/Portfolio/`.
 
 ## Change the site address
 
-The public address is `https://sharaj379.github.io/Portfolio/`. Search engines and link previews need it written out in full, so it appears in three files:
+Search engines and link previews need the main address written out in full, so it appears in four files:
 
 - `index.html`, in the block marked `SITE ADDRESS` (canonical link, `og:url`, `og:image`, JSON-LD `url`)
 - `sitemap.xml`
 - `robots.txt`
+- `js/demos/border-mesh.js`, in the link shown on a page opened over plain http
 
-To move the site, replace that address in those three files with the new one, keeping the `/` at the end. If you publish on both hosts, use the address you want people to find.
+To move the site, replace the address in those files and in this README, keeping the `/` at the end.
 
 ## After deploying
 
 - Open the site on a phone and try the terminal, the "Go to" menu and the theme button.
 - Paste the address into a LinkedIn or WhatsApp message to check the preview image.
-- Search engines only read `robots.txt` at the root of a domain, so under `/Portfolio/` it is ignored. On GitHub Pages, submit `sitemap.xml` in Google Search Console instead.
+- Search engines read `robots.txt` only at the root of a domain, so the one on GitHub Pages is ignored.
 
 ## Fonts
 

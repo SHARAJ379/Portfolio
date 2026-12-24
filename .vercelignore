@@ -1,0 +1,6 @@
+# Files visitors don't need. Vercel leaves them out of the site.
+/README.md
+/CHANGELOG.md
+/docs/
+/.gitattributes
+/.nojekyll
