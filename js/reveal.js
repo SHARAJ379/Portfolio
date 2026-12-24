@@ -20,7 +20,13 @@ const rise = (distance, step) => (element, order) => element.animate(
 );
 
 export function initReveals() {
-  whenSeen(".section-head .command, h2, .statement, .highlight", rise(32, 0));
+  // Section titles come up from behind their own baseline. The mask moves against the letters, so it
+  // stands still on the page, and the title is ordinary text before and after.
+  whenSeen("h2", (title) => title.animate(
+    { transform: ["translateY(105%)", "none"], clipPath: ["inset(-5% -5% 105%)", "inset(-5% -5% 0%)"] },
+    { duration: 900, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" },
+  ));
+  whenSeen(".section-head .command, .statement, .highlight", rise(32, 0));
   whenSeen(".entry-main", rise(40, 140));
   whenSeen(".card", rise(72, 110));
   // The layers slide in from alternate sides and stack up.
