@@ -347,9 +347,9 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 #chameleon .card-stage { --edge: 0px; background: none; }
 .card-text { flex: auto; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem, 2vw, 2rem); }
 .card h3 { font: 800 var(--size-xl)/1 var(--display); text-transform: uppercase; }
+@media (min-width: 40rem) { .card-stage { aspect-ratio: 2; } }
 @media (min-width: 56.01rem) {
   .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
-  .card-stage { aspect-ratio: 2; }
 }
 .demo-toggle { align-self: stretch; margin: -0.35rem -1rem -0.35rem auto; padding: 0 1.25rem; background: var(--accent); border: 0; color: var(--on-accent); font-weight: 600; }
 .demo-toggle[aria-expanded="true"] { background: var(--text); color: var(--bg); }
@@ -409,6 +409,7 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 }
 @media (max-width: 56rem) { .used-in { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 30rem) { .used-in a { padding-block: 0.35rem 0.5rem; } }
+@media (max-width: 22rem) { .used-in a { padding-block: 0.7rem; font-size: 1.35rem; } .used-in span { display: none; } }
 
 /* ---------- Contact and footer ---------- */
 /* The address is the ending: as large as the screen allows, with its @ in particles. The section and
@@ -421,7 +422,7 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 .reach { justify-self: end; align-self: end; }
 #contact .actions { margin: 0; }
 .email {
-  --letter: min(19.5vw, 58vh - 13.75rem, 34rem); /* the second line is 4.7 times as wide as this */
+  --letter: min(19.5vw, 58vh - 13.75rem, 40vh - 4rem, 34rem); /* the second line is 4.7 times as wide as this */
   grid-column: 1 / -1; align-self: end; display: grid; grid-template: auto auto / auto 1fr; gap: 0.13em 0.075em; padding-bottom: 0.1em;
   font: 800 var(--letter)/0.8 var(--display); text-decoration: none;
 }
@@ -436,6 +437,10 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
   .email { --letter: min((100vw - 2 * var(--gutter)) / 4.46, 40vh); grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .email .form { justify-self: end; margin: 0 0 0.05em; font-size: min(64vw, 38vh); }
   #contact .actions { gap: 0.5rem; }
+  @media (min-width: 37.5rem) {
+    .email { --letter: min((100vw - 2 * var(--gutter)) / 4.46, 20vh); gap: 0.75rem; }
+    .email .form { font-size: 27vh; }
+  }
   #contact .button { padding-inline: 0.8rem; }
 }
 .copy-status { min-height: 1.65em; margin-top: 0.25rem; color: var(--muted); }
