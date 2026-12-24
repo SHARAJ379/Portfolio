@@ -205,7 +205,9 @@ export function initParticles() {
     };
     const traced = [];
     for (const element of elements) {
-      traced.push(trace(element, pitch, accent));
+      // A small symbol gets finer flakes than the name, or its edges would look ragged.
+      const fine = Math.max(1, Math.round((element.getBoundingClientRect().height / 100) * ratio) / ratio) * quality.level.coarse;
+      traced.push(trace(element, Math.min(pitch, fine), accent));
       await breathe();
       if (outdated()) return;
     }

@@ -220,14 +220,14 @@ h1 [data-line] + [data-line] { color: var(--accent); }
 h2 { font: 800 clamp(3.25rem, 6vw, 5.5rem)/0.95 var(--display); text-transform: uppercase; margin-top: 0.5rem; }
 h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 
-/* ---------- About: a band of colour, with the title standing on it and the pin stuck in it ----------
+/* ---------- About: a band of colour, with the title above it and the pin stuck in it ----------
    All the text is on the band. It is solid, so the flakes fall behind it. */
 #about { display: block; padding: 0; }
 #about .section-head {
   display: grid; grid-template: 1fr auto / 1fr auto; column-gap: 1rem; align-items: end;
   padding: 2rem var(--gutter) 0;
 }
-#about h2 { grid-row: 2; line-height: 0.76; margin-top: 1rem; } /* no room below the letters, so they stand on the edge */
+#about h2 { grid-row: 2; margin-bottom: clamp(1.25rem, 2.4vw, 2.25rem); }
 #about .form { grid-area: 1 / 2 / 3; height: min(125vw - 16rem, clamp(12rem, 27vw, 26rem)); margin: 0 0 clamp(-1.5rem, -1.7vw, -0.75rem); }
 .band {
   position: relative; /* in front of the pin's tip */
@@ -252,15 +252,16 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 .form .hot { fill: var(--accent); }
 .form-type { width: max-content; height: auto; color: var(--accent); font: 800 clamp(12rem, 27vw, 24rem)/1 var(--display); }
 @media (min-width: 56.01rem) {
-  /* Projects: the symbol stands beside the title, above the cards. */
-  .section-wide .section-head { display: grid; grid-template: 1fr auto / 1fr auto; align-items: end; }
-  .section-wide .form { grid-area: 1 / 2 / 3; margin-top: 0; }
   /* Contact: the last symbol is the largest. The title sits level with its top, the address with its foot. */
   #contact { grid-template: auto auto 1fr / minmax(0, 1fr) auto; row-gap: 0; }
   #contact .section-head { display: contents; }
   #contact .section-body { grid-area: 3 / 1; align-self: end; margin-top: 2.5rem; }
   #contact .form { grid-area: 1 / 2 / 4; margin: 0; font-size: clamp(20rem, 38vw, 34rem); line-height: 0.9; }
 }
+/* Projects: the symbol is as high as the title beside it, so the first projects are in view at once. */
+.section-wide { padding-top: clamp(2rem, 3vw, 3.5rem); row-gap: clamp(1.25rem, 2vw, 2rem); }
+.section-wide .section-head { display: grid; grid-template: auto auto / 1fr auto; align-items: end; }
+.section-wide .form { grid-area: 1 / 2 / 3; height: clamp(4.5rem, 8.5vw, 8rem); margin: 0; }
 /* Experience: the fork stands to the right, and the title fits under its left arm. */
 #experience .section-head { display: grid; grid-template: auto auto / minmax(0, 1fr); }
 #experience h2 { grid-area: 2 / 1; align-self: end; }
@@ -294,7 +295,7 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 .entry.is-present { --role: clamp(2.5rem, 12.6vw, 5.5rem); }
 .entry h3 { font: 800 var(--role)/0.95 var(--display); text-transform: uppercase; text-wrap: balance; transition: color 0.5s; }
 .entry-dates { color: var(--muted); }
-.entry-org { margin-top: 0.6rem; font-size: clamp(1.0625rem, 1.7vw, 1.75rem); line-height: 1.4; font-weight: 500; }
+.entry-org { margin-top: 0.6rem; font-size: clamp(1.3rem, 2.1vw, 2.5rem); line-height: 1.3; font-weight: 600; text-wrap: balance; }
 .entry-meta { max-width: 56ch; margin-top: 0.15rem; color: var(--muted); }
 .entry-description { max-width: 60ch; margin-top: 0.5rem; }
 /* The dot sits level with the first line of the role. */
