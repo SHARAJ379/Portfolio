@@ -54,7 +54,7 @@ Each project window on the site has a "Try it" button that runs a small demo.
 - **Particles that react.** Push the flakes around with your cursor or finger. As you scroll, they form a new symbol for each section.
 - **A working terminal.** Type `help` to see its commands, or press <kbd>Ctrl</kbd> <kbd>K</kbd> for the "Go to" menu.
 - **Its own history as the background.** The faint lines are a Git graph of this repo's merged pull requests.
-- **Two themes.** The site opens on warm paper. Press "Dark theme" and charcoal spreads as a circle from the button. The site remembers your choice.
+- **Two themes.** The site opens on warm paper. Press the theme button and charcoal spreads from it as a circle. The site remembers your choice.
 - **Calm when you want it.** "Pause motion" stops the animation, and the site respects your reduced motion setting.
 
 ## Run it locally
