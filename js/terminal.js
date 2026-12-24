@@ -21,7 +21,7 @@ const COMMANDS = {
   help: { about: "list the commands", run: () => Object.entries(COMMANDS)
     .filter(([, command]) => command.about)
     .map(([name, command]) => `${name.padEnd(11)}${command.about}`) },
-  about: { about: "who I am", run: () => [text("#about .statement")] },
+  about: { about: "who I am", run: () => [all("#about .band p").map((part) => part.textContent.trim().replace(/\s+/g, " ")).join(" ")] },
   experience: { about: "roles, newest first", run: () => all("#experience .entry").flatMap((entry) => [
     `${text("h3", entry)}, ${text(".entry-org", entry)}`,
     `  ${text(".entry-dates", entry)}`,

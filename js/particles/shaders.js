@@ -155,10 +155,24 @@ export const STEP_FRAGMENT = `#version 300 es
 precision mediump float;
 void main() {}`;
 
+export const WORDS = 16; // how many pieces of text the flakes can make room for at once
+
 export const DRAW_VERTEX = `${SHARED}
 uniform vec3 uInk, uAccent, uFast, uGround;
 uniform float uCalm; // fades the resting shimmer out before the loop sleeps
+uniform vec4 uWords[${WORDS}]; // text on open ground, on screen: left, top, right, bottom
 flat out vec3 vColor;
+
+// Nothing moves behind words. A flake shrinks away as it gets close to them and grows back on the
+// other side. Its path stays the same.
+float roomAt(vec2 p) {
+  float room = 1.0;
+  for (int i = 0; i < ${WORDS}; i++) {
+    vec2 d = max(uWords[i].xy - p, p - uWords[i].zw);
+    room = min(room, smoothstep(2.0, 18.0, max(d.x, d.y)));
+  }
+  return room;
+}
 
 void main() {
   vec4 r = random(gl_InstanceID);
@@ -171,6 +185,7 @@ void main() {
   // yet grows by as much as it is off, so no hairline gaps open between neighbours.
   float off = distance(aPosition.xy, rest);
   vec2 size = abs(place.zw) + min(off * 2.0, 1.0) * (1.0 - smoothstep(6.0, 40.0, off));
+  size *= roomAt(mix(uView * 0.5, aPosition.xy, 900.0 / (900.0 - clamp(aPosition.z, -500.0, 700.0))));
   vec2 corner = (vec2(gl_VertexID & 1, gl_VertexID >> 1) - 0.5) * size;
   float s = sin(aPosition.w), c = cos(aPosition.w), tilt = (r.y - 0.5) * 2.4;
   vec2 hinge = vec2(cos(tilt), sin(tilt));
