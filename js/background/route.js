@@ -221,6 +221,8 @@ export function layGraph(pulls, width, height, x, branching) {
     const free = [];
     // No words stand in the margin of the page, so only the solid blocks count here.
     for (let y = above + 2 * EDGE; y < below - 2 * EDGE; y += 4) if ([-EDGE, 0, EDGE].every((by) => cell(x, y + by) !== COVERED)) free.push(y);
+    // Without room for all of them here, they move on to the next free stretch.
+    if (below < height && free.length * 4 < waiting.length * 2 * EDGE) return;
     waiting.forEach((pull, i) => { const y = free[Math.floor(free.length * (i + 0.5) / waiting.length)]; if (y) dots.push({ pull, x, y, line: null, part: 0 }); });
     waiting = [];
   };
