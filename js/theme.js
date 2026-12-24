@@ -1,4 +1,4 @@
-const BAR_COLOR = { dark: "#002a30", light: "#fef2d5" };
+const BAR_COLOR = { dark: "#17181a", light: "#f4ecdc" };
 const root = document.documentElement;
 
 export const currentTheme = () => (root.dataset.theme === "light" ? "light" : "dark");

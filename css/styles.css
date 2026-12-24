@@ -8,7 +8,8 @@
 @font-face { font-family: "Display Fallback 2"; src: local("Arial Bold"), local("Roboto Bold"), local("Roboto"); size-adjust: 68.6%; }
 @font-face { font-family: "Mono Fallback"; src: local("Courier New"); }
 
-/* ---------- Colours: Marigold ----------
+/* ---------- Colours: Paper and Ink ----------
+   Warm paper with red and blue in the light theme, charcoal with red and sand in the dark one.
    Each colour has a job.
    --accent  what to look at or press: surname, links, main button, focus ring
    --second  what supports it: timeline, banner, chips. --second-text is the same job in small print
@@ -18,20 +19,20 @@
              high-contrast mode, which takes the tones away. */
 :root {
   color-scheme: light;
-  --bg: #fef2d5;
-  --band: #ffe19e;
-  --panel: #fffaed;
-  --soft: #fdda8b;
-  --text: #003138;
-  --muted: #30626a;
+  --bg: #f4ecdc;
+  --band: #eadfc9;
+  --panel: #fffaf0;
+  --soft: #e7d9bd;
+  --text: #1c1a17;
+  --muted: #5c554a;
   --line: transparent;
-  --rail: #dcb765;
-  --control: #538288;
-  --accent: #d8045c;
-  --on-accent: #fef9f1;
-  --second: #ffab00;
-  --second-text: #035b65;
-  --on-second: #001e23;
+  --rail: #cdbd9d;
+  --control: #857b69;
+  --accent: #b62a0f;
+  --on-accent: #fffaf0;
+  --second: #1d49c9;
+  --second-text: #1d49c9;
+  --on-second: #ffffff;
 
   --display: "Big Shoulders Display", "Display Fallback", "Display Fallback 2", sans-serif;
   --mono: "IBM Plex Mono", "Mono Fallback", monospace;
@@ -47,19 +48,19 @@
 /* The terminal and the "Go to" menu are dark in both themes. */
 [data-theme="dark"], .terminal, .palette {
   color-scheme: dark;
-  --bg: #002a30;
-  --band: #001f23;
-  --panel: #013a40;
-  --soft: #074c51;
-  --text: #fbf3df;
-  --muted: #a4cccb;
-  --rail: #1d585f;
-  --control: #689fa3;
-  --accent: #ffab00;
-  --on-accent: #002429;
-  --second: #fe7ba0;
-  --second-text: #fe7ba0;
-  --on-second: #002429;
+  --bg: #17181a;
+  --band: #101113;
+  --panel: #222427;
+  --soft: #303338;
+  --text: #f3f0e8;
+  --muted: #b4b5b3;
+  --rail: #45484d;
+  --control: #8b8e92;
+  --accent: #ff5a3c;
+  --on-accent: #190603;
+  --second: #d8cdb4;
+  --second-text: #d8cdb4;
+  --on-second: #17181a;
   color: var(--text);
 }
 
@@ -172,7 +173,7 @@ h1 [data-line] + [data-line] { color: var(--accent); }
 .terminal-keys { display: flex; border-top: 1px solid var(--line); }
 .terminal-keys button { flex: 1 1 auto; min-height: 2.75rem; padding: 0 0.25rem; background: none; border: 0; border-left: 1px solid var(--line); }
 .terminal-keys button:first-child { border-left: 0; }
-.terminal-keys button:hover { color: var(--accent); }
+.terminal-keys button:hover { background: var(--text); color: var(--bg); }
 .terminal-keys button:focus-visible { outline-offset: -3px; }
 .output { white-space: pre-wrap; overflow-wrap: anywhere; }
 
@@ -189,8 +190,8 @@ h1 [data-line] + [data-line] { color: var(--accent); }
   width: min(36rem, calc(100% - 2rem)); margin: 12vh auto auto; padding: 0;
   background: var(--panel); color: var(--text); border: 1px solid var(--line);
 }
-.palette::backdrop { background: rgb(0 25 29 / 0.75); }
-[data-theme="light"] .palette::backdrop { background: rgb(254 242 213 / 0.85); }
+.palette::backdrop { background: rgb(10 11 12 / 0.75); }
+[data-theme="light"] .palette::backdrop { background: rgb(244 236 220 / 0.85); }
 .palette input {
   width: 100%; min-height: 3.5rem; padding: 0 1.25rem;
   background: var(--soft); border: 0; border-bottom: 1px solid var(--line); color: var(--text); font: 400 1.125rem/1.4 var(--mono);
@@ -245,8 +246,8 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 
 /* ---------- Forms: the name and one symbol per section ----------
    These are real text and SVG. While the particles run they stand in for them. */
-:root { --flake-fast: #ffa000; } /* a flake at full speed */
-[data-theme="dark"] { --flake-fast: #ff6e95; }
+:root { --flake-fast: #1d49c9; } /* a flake at full speed */
+[data-theme="dark"] { --flake-fast: #d8cdb4; }
 .form { display: block; width: auto; height: clamp(12rem, 27vw, 24rem); margin-top: clamp(2rem, 4vw, 3.5rem); overflow: visible; }
 .form path { fill: var(--text); }
 .form .hot { fill: var(--accent); }
@@ -410,8 +411,8 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 
 /* ---------- Behind the page: light, grain and the graph of merged pull requests ----------
    js/background/ adds these. They lie under everything, and the lines only cross empty ground. */
-:root { --light: #ffffff; --depth: #f9dfa4; --graph: #dfba67; --grain-strength: 9; }
-[data-theme="dark"] { --light: #0c5a60; --depth: #001a1e; --graph: #2a686f; --grain-strength: 14; }
+:root { --light: #fffaf0; --depth: #e6d9bd; --graph: #cbb992; --grain-strength: 9; }
+[data-theme="dark"] { --light: #2c2f34; --depth: #0f1011; --graph: #4a4e54; --grain-strength: 14; }
 body, .section-wide::before { background-image: var(--grain, none); background-size: var(--grain-size); }
 body { position: relative; }
 .light, .graph svg { position: absolute; z-index: -2; pointer-events: none; }
