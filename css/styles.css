@@ -532,3 +532,8 @@ body { position: relative; }
 @media (max-width: 22rem) {
   .brand span { display: none; }
 }
+
+/* ---------- Theme change ---------- */
+/* js/theme.js opens the new theme as a circle. The old one lies still below it. */
+[data-theme-change]::view-transition-old(root), [data-theme-change]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+[data-theme-change] *, [data-theme-change] *::before, [data-theme-change] *::after { transition: none !important; }
