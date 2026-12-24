@@ -16,7 +16,7 @@ export function findWords() {
   while (walker.nextNode()) {
     const element = walker.currentNode.parentElement;
     if (!walker.currentNode.data.trim() || element.closest("[data-form], .site-header, .sr-only, dialog, [hidden]")) continue;
-    if (!onSolidGround(element)) found.add(element.closest(".role-now") ?? element.closest(OPEN) ?? element);
+    if (!onSolidGround(element)) found.add(element.closest(".role-now, .email-part") ?? element.closest(OPEN) ?? element);
   }
   return [...found];
 }

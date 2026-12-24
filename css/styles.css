@@ -251,14 +251,6 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 .form { display: block; width: auto; height: clamp(12rem, 27vw, 24rem); margin-top: clamp(2rem, 4vw, 3.5rem); overflow: visible; }
 .form path { fill: var(--text); }
 .form .hot { fill: var(--accent); }
-.form-type { width: max-content; height: auto; color: var(--accent); font: 800 clamp(12rem, 27vw, 24rem)/1 var(--display); }
-@media (min-width: 56.01rem) {
-  /* Contact: the last symbol is the largest. The title sits level with its top, the address with its foot. */
-  #contact { grid-template: auto auto 1fr / minmax(0, 1fr) auto; row-gap: 0; }
-  #contact .section-head { display: contents; }
-  #contact .section-body { grid-area: 3 / 1; align-self: end; margin-top: 2.5rem; }
-  #contact .form { grid-area: 1 / 2 / 4; margin: 0; font-size: clamp(20rem, 38vw, 34rem); line-height: 0.9; }
-}
 /* Projects: the symbol is as high as the title beside it, so the first projects are in view at once. */
 .section-wide { padding-top: clamp(2rem, 3vw, 3.5rem); row-gap: clamp(1.25rem, 2vw, 2rem); }
 .section-wide .section-head { display: grid; grid-template: auto auto / 1fr auto; align-items: end; }
@@ -381,10 +373,34 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 .chips li { position: relative; isolation: isolate; padding: 0.6rem 1.1rem; background: var(--panel); border: 1px solid var(--line); font-size: var(--size-m); }
 
 /* ---------- Contact and footer ---------- */
-.email { font: 800 clamp(2.25rem, 6vw, 5rem)/1.05 var(--display); text-decoration-thickness: 0.05em; text-underline-offset: 0.12em;
-  /* Cutting the line around letter tails cost a 100ms frame on first scroll. */
-  text-decoration-skip-ink: none; }
-.copy-status { min-height: 1.65em; margin-top: 0.75rem; color: var(--muted); }
+/* The address is the ending: as large as the screen allows, with its @ in particles. The section and
+   the footer fill the last screen together. */
+#contact {
+  grid-template: auto 1fr / auto 1fr; gap: 1rem 2rem; padding-block: clamp(1.5rem, 4vh, 4rem) clamp(1.5rem, 3vh, 3rem);
+  min-height: calc(100vh - var(--header) - 4.75rem); min-height: calc(100svh - var(--header) - 4.75rem);
+}
+#contact .section-body { display: contents; }
+.reach { justify-self: end; align-self: end; }
+#contact .actions { margin: 0; }
+.email {
+  --letter: min(19.5vw, 58vh - 13.75rem, 34rem); /* the second line is 4.7 times as wide as this */
+  grid-column: 1 / -1; align-self: end; display: grid; grid-template: auto auto / auto 1fr; gap: 0.13em 0.075em; padding-bottom: 0.1em;
+  font: 800 var(--letter)/0.8 var(--display); text-decoration: none;
+}
+.email-part { transition: color 0.2s; }
+.email-part:first-child { grid-column: 1 / -1; }
+.email .form { margin: -0.1em 0; line-height: 1; } /* the @ reaches below the line, and its box is what gets traced */
+.form-type { width: max-content; height: auto; color: var(--accent); font: inherit; }
+@media (max-width: 56rem) {
+  /* Three lines, with the @ on its own and far larger. */
+  #contact { grid-template: auto auto 1fr / minmax(0, 1fr); }
+  .reach { justify-self: start; }
+  .email { --letter: min(20.6vw, 40vh); grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .email .form { justify-self: end; margin: 0 0 0.05em; font-size: min(64vw, 38vh); }
+  #contact .actions { gap: 0.5rem; }
+  #contact .button { padding-inline: 0.8rem; }
+}
+.copy-status { min-height: 1.65em; margin-top: 0.25rem; color: var(--muted); }
 .site-footer {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem;
   padding: 1.5rem var(--gutter); border-top: 1px solid var(--line);
