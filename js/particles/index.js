@@ -87,7 +87,8 @@ export function initParticles() {
     let found = 0;
     for (const element of words) {
       range.selectNodeContents(element);
-      const box = range.getBoundingClientRect();
+      // The box of a text has room for accents. The @ stands closer to the rest of the address than that.
+      const box = (element.matches(".email-part") ? element : range).getBoundingClientRect();
       if (box.bottom < 0 || box.top > innerHeight || !box.width) continue;
       boxes.set([box.left, box.top, box.right, box.bottom], found * 4);
       if (++found === WORDS) break;
