@@ -410,13 +410,6 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 .motion-toggle { min-height: 3rem; padding: 0; background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 0.25em; }
 .motion-toggle:hover { color: var(--accent); }
 
-.card-spot {
-  position: absolute; z-index: -1; top: -16rem; left: -16rem; width: 32rem; height: 32rem;
-  background: radial-gradient(closest-side, var(--soft), transparent);
-  opacity: 0; transition: opacity 0.3s; pointer-events: none;
-}
-.card.is-lit .card-spot { opacity: 0.4; } /* faint, so the words on it stay readable */
-
 .chips li::before, .chips li::after { content: ""; position: absolute; z-index: -1; transform-origin: left; }
 .chips li::before { inset: 0; background: var(--soft); }
 .chips li::after { inset: auto 0 0; height: 3px; background: var(--second); }
