@@ -11,7 +11,7 @@ Plain HTML, CSS and JavaScript, with no build step.
 
 <a href="https://sharajshetty.vercel.app/">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="docs/screenshot-light.jpg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.jpg">
     <img src="docs/screenshot.jpg" alt="The top of the site: the name in particles, beside a working terminal">
   </picture>
 </a>
@@ -54,7 +54,7 @@ Each project window on the site has a "Try it" button that runs a small demo.
 - **Particles that react.** Push the flakes around with your cursor or finger. As you scroll, they form a new symbol for each section.
 - **A working terminal.** Type `help` to see its commands, or press <kbd>Ctrl</kbd> <kbd>K</kbd> for the "Go to" menu.
 - **Its own history as the background.** The faint lines are a Git graph of this repo's merged pull requests.
-- **Two themes.** Warm paper or charcoal, and the new one spreads as a circle from its button.
+- **Two themes.** The site opens on warm paper. Press "Dark theme" and charcoal spreads as a circle from the button. The site remembers your choice.
 - **Calm when you want it.** "Pause motion" stops the animation, and the site respects your reduced motion setting.
 
 ## Run it locally
@@ -71,7 +71,7 @@ Then open http://localhost:8000. Use a server rather than opening the file direc
 
 | Path | What is there |
 |---|---|
-| `index.html` | the page and all its text |
+| `index.html` | the page and its text |
 | `css/` | the styles, with one extra file per demo |
 | `js/` | one small module per feature, started from `main.js` |
 | `js/particles/` | the WebGL2 particles |
