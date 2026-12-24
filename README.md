@@ -2,6 +2,12 @@
 
 Personal portfolio of Sharaj R Shetty. Plain HTML, CSS and vanilla JavaScript, with no build step.
 
+**Live: https://sharaj379.github.io/Portfolio/**
+
+[![The top of the site: the name in particles, beside a working terminal](docs/screenshot.jpg)](https://sharaj379.github.io/Portfolio/)
+
+Each of the four projects has a small demo that runs in the page. [CHANGELOG.md](CHANGELOG.md) lists every feature with its pull request.
+
 ## Run it locally
 
 From the repo root:
@@ -50,6 +56,8 @@ Do not edit the file by hand: it should hold exactly what GitHub returned. (Wind
 A project window with `data-demo="name"` in `index.html` gets a "Try it" button. Pressing it loads `js/demos/name.js` and `css/demo-name.css` and shows the demo in place of the picture. `js/demos.js` lets one demo run at a time and tells it to stop when its window leaves the screen.
 
 A demo exports `open(box)`. It fills `box` and returns `stop()`, which ends whatever is moving, and `close()`, which cleans up.
+
+The BorderMesh demo needs https or `localhost`, because browsers offer `crypto.subtle` only there. Elsewhere it shows a message.
 
 ## Deploy to Cloudflare Pages (main option)
 
