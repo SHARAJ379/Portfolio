@@ -5,7 +5,7 @@ import { motionAllowed } from "../motion.js";
 const RECORDS = ["Crate arrives", "Crate: 40 kg", "Crate to bay 2", "Crate leaves"];
 const CHANGE = [1, "Crate: 90 kg"]; // what the button does
 const START = "0".repeat(64);
-const LIVE = "https://sharaj379.github.io/Portfolio/#bordermesh";
+const LIVE = "https://sharajshetty.vercel.app/#bordermesh";
 
 async function sha256(text) {
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
