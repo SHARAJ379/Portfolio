@@ -206,8 +206,6 @@ export function layGraph(pulls, width, height, x, branching) {
   const cell = (px, py) => map.cells[Math.floor(py / CELL) * map.cols + Math.floor(px / CELL)];
   const groups = group(pulls);
   const chosen = branching ? choose(groups, map, distances(map), main) : groups.map(() => null);
-  const branches = [];
-  const dots = [];
   // A title opens to the side with more empty ground. Near an edge it opens away from it.
   const opensLeft = (px, py) => {
     if (px < TITLE || width - px < TITLE) return px > width / 2;
@@ -215,44 +213,56 @@ export function layGraph(pulls, width, height, x, branching) {
     return room(-1) > room(1);
   };
 
-  let waiting = []; // pull requests without a branch: their dots sit on the main line
-  let above = 0;    // px, where the last branch came back
-  const settle = (below) => {
-    const free = [];
-    // No words stand in the margin of the page, so only the solid blocks count here.
-    for (let y = above + 2 * EDGE; y < below - 2 * EDGE; y += 4) if ([-EDGE, 0, EDGE].every((by) => cell(x, y + by) !== COVERED)) free.push(y);
-    // Without room for all of them here, they move on to the next free stretch.
-    if (below < height && free.length * 4 < waiting.length * 2 * EDGE) return;
-    waiting.forEach((pull, i) => { const y = free[Math.floor(free.length * (i + 0.5) / waiting.length)]; if (y) dots.push({ pull, x, y, line: null, part: 0 }); });
-    waiting = [];
+  // Draws the first groups as branches and leaves the others on the main line.
+  const draw = (branched) => {
+    const branches = [];
+    const dots = [];
+    let waiting = []; // pull requests without a branch: their dots sit on the main line
+    let above = 0;    // px, where the last branch came back
+    const settle = (below) => {
+      const free = [];
+      // No words stand in the margin of the page, so only the solid blocks count here.
+      for (let y = above + 2 * EDGE; y < below - 2 * EDGE; y += 4) if ([-EDGE, 0, EDGE].every((by) => cell(x, y + by) !== COVERED)) free.push(y);
+      // Without room for all of them here, they move on to the next free stretch.
+      if (below < height && free.length * 4 < waiting.length * 2 * EDGE) return;
+      waiting.forEach((pull, i) => { const y = free[Math.floor(free.length * (i + 0.5) / waiting.length)]; if (y) dots.push({ pull, x, y, line: null, part: 0 }); });
+      waiting = [];
+    };
+
+    for (const [g, members] of groups.entries()) {
+      const place = g < branched ? chosen[g] : null;
+      const last = members.length - 1;
+      const merges = [...members].sort((a, b) => a.mergedAt.localeCompare(b.mergedAt));
+      const found = [];
+      for (const [i, pull] of place ? members.entries() : []) {
+        const lane = (place.col + 0.5) * CELL + i * LANE;
+        const from = (place.from + 0.5) * CELL + i * LANE;
+        const to = (place.to + 0.5) * CELL - (last - merges.indexOf(pull)) * LANE;
+        const turn = BEND + (last - i) * LANE; // curves around one centre, so the lines stay parallel
+        const path = `M${x} ${from - BEND}Q${x} ${from} ${x - BEND} ${from}H${lane + turn}Q${lane} ${from} ${lane} ${from + turn}`
+          + `V${to - BEND}Q${lane} ${to} ${lane + BEND} ${to}H${x - BEND}Q${x} ${to} ${x} ${to + BEND}`;
+        const free = [];
+        for (let y = from + turn + EDGE; y < to - BEND - EDGE; y += 4) if ([-EDGE, 0, EDGE].every((by) => cell(lane, y + by) === OPEN)) free.push(y);
+        // The lanes are close together, so each dot stands well below the one beside it: easy to point at.
+        const lowest = i ? (found.at(-1)?.dot.y ?? 0) + 28 : 0;
+        const y = free.slice(Math.floor(free.length * (i + 1) / (members.length + 1))).find((way) => way >= lowest);
+        const across = x - lane;
+        if (y) found.push({ path, from: from - BEND, to: to + BEND, dot: { pull, x: lane, y, part: (across + y - from) / (2 * across + to - from) } });
+      }
+      if (found.length < members.length) { waiting.push(...members); continue; } // no place where all their dots show
+      settle(place.from * CELL);
+      for (const { dot, ...branch } of found) dots.push({ ...dot, line: branches.push(branch) - 1 });
+      above = (place.to + 0.5) * CELL + BEND;
+    }
+    settle(height);
+    return { branches, dots };
   };
 
-  for (const [g, members] of groups.entries()) {
-    const place = chosen[g];
-    const last = members.length - 1;
-    const merges = [...members].sort((a, b) => a.mergedAt.localeCompare(b.mergedAt));
-    const found = [];
-    for (const [i, pull] of place ? members.entries() : []) {
-      const lane = (place.col + 0.5) * CELL + i * LANE;
-      const from = (place.from + 0.5) * CELL + i * LANE;
-      const to = (place.to + 0.5) * CELL - (last - merges.indexOf(pull)) * LANE;
-      const turn = BEND + (last - i) * LANE; // curves around one centre, so the lines stay parallel
-      const path = `M${x} ${from - BEND}Q${x} ${from} ${x - BEND} ${from}H${lane + turn}Q${lane} ${from} ${lane} ${from + turn}`
-        + `V${to - BEND}Q${lane} ${to} ${lane + BEND} ${to}H${x - BEND}Q${x} ${to} ${x} ${to + BEND}`;
-      const free = [];
-      for (let y = from + turn + EDGE; y < to - BEND - EDGE; y += 4) if ([-EDGE, 0, EDGE].every((by) => cell(lane, y + by) === OPEN)) free.push(y);
-      // The lanes are close together, so each dot stands well below the one beside it: easy to point at.
-      const lowest = i ? (found.at(-1)?.dot.y ?? 0) + 28 : 0;
-      const y = free.slice(Math.floor(free.length * (i + 1) / (members.length + 1))).find((way) => way >= lowest);
-      const across = x - lane;
-      if (y) found.push({ path, from: from - BEND, to: to + BEND, dot: { pull, x: lane, y, part: (across + y - from) / (2 * across + to - from) } });
-    }
-    if (found.length < members.length) { waiting.push(...members); continue; } // no place where all their dots show
-    settle(place.from * CELL);
-    for (const { dot, ...branch } of found) dots.push({ ...dot, line: branches.push(branch) - 1 });
-    above = (place.to + 0.5) * CELL + BEND;
-  }
-  settle(height);
-  for (const dot of dots) dot.left = opensLeft(dot.x, dot.y);
-  return { branches, dots };
+  // Low branches can leave too little room for the dots below them. Then the lowest ones go, until
+  // every pull request has its dot.
+  let branched = groups.length;
+  let drawing = draw(branched);
+  while (drawing.dots.length < pulls.length && branched) drawing = draw(--branched);
+  for (const dot of drawing.dots) dot.left = opensLeft(dot.x, dot.y);
+  return drawing;
 }
