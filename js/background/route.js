@@ -70,7 +70,8 @@ function raster(width, height, { taken, covers }) {
     for (let row = Math.max(0, top); row < Math.min(rows, bottom); row++) cells.fill(value, row * cols + Math.max(0, left), row * cols + Math.min(cols, Math.max(0, right)));
   };
   const [out, inside] = [[Math.floor, Math.ceil], [Math.ceil, Math.floor]];
-  const cover = ([low, high]) => { for (const [l, t, r, b] of covers) fill([low(l / CELL), low(t / CELL), high(r / CELL), high(b / CELL)], COVERED); };
+  // A band that reaches the right edge covers the last column too, though that column is cut by the edge.
+  const cover = ([low, high]) => { for (const [l, t, r, b] of covers) fill([low(l / CELL), low(t / CELL), r >= width ? cols : high(r / CELL), high(b / CELL)], COVERED); };
   cover(out); // a cell half behind a card is no place for a dot
   for (const [l, t, r, b] of taken) fill([Math.floor((l - CLEAR) / CELL), Math.floor((t - CLEAR) / CELL), Math.ceil((r + CLEAR) / CELL), Math.ceil((b + CLEAR) / CELL)], TAKEN);
   cover(inside);
