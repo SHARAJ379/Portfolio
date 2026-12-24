@@ -10,13 +10,14 @@ export function open(box) {
     <div class="twin-copies">
       ${["A", "B"].map((name) => `<section class="copy" aria-label="Copy ${name}">
         <h4>${name}</h4><p class="copy-answer"></p>
+        <p class="copy-words"></p>
         <p class="copy-memory">memory: <b></b></p>
       </section>`).join('<span class="twin-sign" aria-hidden="true">=</span>')}
     </div>
     <p class="twin-line" role="status"></p>
     <div class="twin-actions"><button type="button" class="is-main"></button><button type="button">Restart B</button></div>`;
   const [a, b] = [...box.querySelectorAll(".copy")].map((element) => ({
-    element, logins: new Set(), answer: element.querySelector(".copy-answer"), memory: element.querySelector("b"),
+    element, logins: new Set(), answer: element.querySelector(".copy-answer"), words: element.querySelector(".copy-words"), memory: element.querySelector("b"),
   }));
   const [main, restart] = box.querySelectorAll(".twin-actions button");
   const line = box.querySelector(".twin-line");
@@ -37,6 +38,7 @@ export function open(box) {
   const show = (copy, status) => {
     copy.answer.textContent = status;
     copy.element.dataset.answer = status;
+    copy.words.textContent = { 200: "knows you", 401: "who are you?" }[status] ?? "";
   };
   const pop = (copy) => play(copy.answer, { transform: ["scale(0.4)", "scale(1.15)", "none"] }, { duration: 320, easing: "ease-out" });
 
