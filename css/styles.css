@@ -76,7 +76,7 @@ body {
 h1, h2, h3, p, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-underline-offset: 0.25em; }
-a:hover { color: var(--accent); }
+@media (hover: hover) { a:hover { color: var(--accent); } } /* a tap would leave the colour behind */
 button { font: inherit; color: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 ::selection { background: var(--accent); color: var(--on-accent); }
@@ -93,7 +93,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 0.6rem 1rem; background: var(--accent); color: var(--on-accent);
   transform: translateY(-200%);
 }
-.skip-link:hover { color: var(--on-accent); }
+@media (hover: hover) { .skip-link:hover { color: var(--on-accent); } }
 .skip-link:focus { transform: none; }
 
 .command { color: var(--muted); white-space: nowrap; }
@@ -118,8 +118,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--soft); border: 1px solid var(--line); white-space: nowrap;
 }
 .palette-open kbd { font: inherit; color: var(--muted); }
-.theme-toggle:hover, .palette-open:hover { background: var(--text); color: var(--bg); }
-.palette-open:hover kbd { color: inherit; }
+@media (hover: hover) {
+  .theme-toggle:hover, .palette-open:hover { background: var(--text); color: var(--bg); }
+  .palette-open:hover kbd { color: inherit; }
+}
 
 /* ---------- Hero ---------- */
 .hero {
@@ -151,7 +153,7 @@ h1 [data-line] + [data-line] { color: var(--accent); }
   font-weight: 500; text-decoration: none;
 }
 .button-primary { background: var(--accent); color: var(--on-accent); }
-.button:hover { background: var(--text); color: var(--bg); }
+@media (hover: hover) { .button:hover { background: var(--text); color: var(--bg); } }
 
 .terminal { background: var(--panel); border: 1px solid var(--line); }
 .terminal-bar { padding: 0.5rem 1rem; border-bottom: 1px solid var(--line); color: var(--muted); }
@@ -173,7 +175,7 @@ h1 [data-line] + [data-line] { color: var(--accent); }
 .terminal-keys { display: flex; border-top: 1px solid var(--line); }
 .terminal-keys button { flex: 1 1 auto; min-height: 2.75rem; padding: 0 0.25rem; background: none; border: 0; border-left: 1px solid var(--line); }
 .terminal-keys button:first-child { border-left: 0; }
-.terminal-keys button:hover { background: var(--text); color: var(--bg); }
+@media (hover: hover) { .terminal-keys button:hover { background: var(--text); color: var(--bg); } }
 .terminal-keys button:focus-visible { outline-offset: -3px; }
 .output { white-space: pre-wrap; overflow-wrap: anywhere; }
 
@@ -204,7 +206,7 @@ h1 [data-line] + [data-line] { color: var(--accent); }
 .palette p:not(:empty) { padding: 0.7rem 1.25rem; }
 .palette form { border-top: 1px solid var(--line); }
 .palette form button { min-height: 2.75rem; padding: 0 1.25rem; background: none; border: 0; color: var(--muted); }
-.palette form button:hover { color: var(--accent); }
+@media (hover: hover) { .palette form button:hover { color: var(--accent); } }
 
 /* ---------- Sections ---------- */
 .section {
@@ -278,7 +280,10 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
   .timeline .entry:last-child { padding-bottom: clamp(8rem, 12vw, 12rem); }
   .timeline .highlight { grid-column: 2; align-self: end; }
 }
-.particles { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; visibility: hidden; }
+.particles { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; visibility: hidden;
+  /* Chrome skips what solid boxes cover. With Vulkan and in software it gets that area upside down for
+     WebGL and leaves a hole in the shapes. It does not try on a layer that is not quite straight. */
+  transform: rotate(0.001deg); }
 @media screen {
   [data-particles="live"] .particles { visibility: visible; }
   [data-particles="live"] [data-form] { opacity: 0; touch-action: pan-y pinch-zoom; } /* sideways swipes play, up and down scrolls */
@@ -370,7 +375,7 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 .card-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: auto; padding-top: 1.25rem; }
 .card-links a, .private { display: inline-block; padding-block: 0.6rem; font-weight: 500; }
 .card-links a { color: var(--accent); }
-.card-links a:hover { color: var(--text); }
+@media (hover: hover) { .card-links a:hover { color: var(--text); } }
 .private { color: var(--muted); }
 
 /* ---------- Stack ---------- */
@@ -410,7 +415,7 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 .site-nav a[aria-current]::after { transform: none; }
 
 .motion-toggle { min-height: 3rem; padding: 0; background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 0.25em; }
-.motion-toggle:hover { color: var(--accent); }
+@media (hover: hover) { .motion-toggle:hover { color: var(--accent); } }
 
 .chips li::before, .chips li::after { content: ""; position: absolute; z-index: -1; transform-origin: left; }
 .chips li::before { inset: 0; background: var(--soft); }
