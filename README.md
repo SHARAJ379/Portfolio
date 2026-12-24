@@ -32,7 +32,7 @@ Each project window on the site has a "Try it" button that runs a small demo.
     <td width="50%" valign="top">
       <img src="docs/demo-launch-doctor.png" alt="Launch Doctor demo: a made-up bad page gets an F"><br>
       <b><a href="https://github.com/SHARAJ379/Launch-Doctor">Launch Doctor</a></b><br>
-      Run eight real checks on the page and get a grade.
+      Run eight real checks on the page and get a grade. The F is a made-up bad example.
     </td>
   </tr>
   <tr>
@@ -51,8 +51,8 @@ Each project window on the site has a "Try it" button that runs a small demo.
 
 ## What else is in it
 
-- **Particles that react.** The flakes follow your cursor or finger, and form a new symbol for each section as you scroll.
-- **A real terminal.** Type `help` to start, or press <kbd>Ctrl</kbd> <kbd>K</kbd> for the "Go to" menu.
+- **Particles that react.** Push the flakes around with your cursor or finger. As you scroll, they form a new symbol for each section.
+- **A working terminal.** Type `help` to see its commands, or press <kbd>Ctrl</kbd> <kbd>K</kbd> for the "Go to" menu.
 - **Its own history as the background.** The faint lines are a Git graph of this repo's merged pull requests.
 - **Two themes.** Warm paper or charcoal, and the new one spreads as a circle from its button.
 - **Calm when you want it.** "Pause motion" stops the animation, and the site respects your reduced motion setting.
