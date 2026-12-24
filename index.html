@@ -201,66 +201,93 @@
       </div>
       <div class="projects">
         <article class="card" id="chameleon" tabindex="-1">
-          <svg class="card-art" viewBox="0 0 320 120" aria-hidden="true" focusable="false">
-            <rect x="1" y="26" width="96" height="68"/><text x="49" y="67">HEIC</text>
-            <path d="M112 60h84m-14-12 14 12-14 12"/>
-            <rect class="hot" x="211" y="26" width="96" height="68"/><text x="259" y="67">JPG</text>
-          </svg>
-          <h3>Chameleon</h3>
-          <p class="pitch">A free, no-signup, open-source file converter. Your files never leave your device.</p>
-          <p class="detail">Converts images and works with PDFs in the browser, and keeps working offline after the first visit.</p>
-          <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>React</li><li>WebAssembly</li><li>PWA</li></ul>
-          <p class="card-links">
-            <a href="https://chameleon.sharajrsudp.workers.dev">Live demo<span class="sr-only"> of Chameleon</span></a>
-            <a href="https://github.com/SHARAJ379/Chameleon">GitHub<span class="sr-only">: Chameleon</span></a>
-          </p>
+          <p class="window-bar"><span class="window-dots" aria-hidden="true"></span>~/chameleon</p>
+          <div class="card-stage">
+            <!-- One picture in two formats. The mountains run on to both sides, so any shape of window is filled. -->
+            <svg class="card-art" aria-hidden="true" focusable="false">
+              <svg viewBox="0 40 320 280" preserveAspectRatio="xMidYMax" overflow="visible">
+                <clipPath id="before"><path d="M-900-900h1287L106 320H-900Z"/></clipPath>
+                <clipPath id="after"><path d="M387-900h843V320H106Z"/></clipPath>
+                <g clip-path="url(#before)"><path class="figure" d="M-900-900h2130V320H-900Z"/><circle class="ground" cx="176" cy="136" r="56"/><path class="shade" d="M-900 330V236l130-66 120 74 110-84 150 78 124-68 180 72L74 152l62 62 62-70 138 76 104-52 150 74 130-70 150 82 130-60v136Z"/></g>
+                <g clip-path="url(#after)"><path class="pop" d="M-900-900h2130V320H-900Z"/><circle class="ground" cx="176" cy="136" r="56"/><path class="on-pop" d="M-900 330V236l130-66 120 74 110-84 150 78 124-68 180 72L74 152l62 62 62-70 138 76 104-52 150 74 130-70 150 82 130-60v136Z"/></g>
+              </svg>
+              <text x="0" y="100%" dx="0.4em" dy="-0.35em">HEIC</text><text class="pop" x="100%" y="100%" dx="-0.4em" dy="-0.35em" text-anchor="end">JPG</text>
+            </svg>
+          </div>
+          <div class="card-text">
+            <h3>Chameleon</h3>
+            <p class="pitch">A free, no-signup, open-source file converter. Your files never leave your device.</p>
+            <p class="detail">Converts images and works with PDFs in the browser, and keeps working offline after the first visit.</p>
+            <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>React</li><li>WebAssembly</li><li>PWA</li></ul>
+            <p class="card-links">
+              <a href="https://chameleon.sharajrsudp.workers.dev">Live demo<span class="sr-only"> of Chameleon</span></a>
+              <a href="https://github.com/SHARAJ379/Chameleon">GitHub<span class="sr-only">: Chameleon</span></a>
+            </p>
+          </div>
         </article>
 
         <article class="card" id="launch-doctor" tabindex="-1">
-          <svg class="card-art" viewBox="0 0 320 120" aria-hidden="true" focusable="false">
-            <path d="M1 60h84l14-34 22 68 18-46 10 12h38"/>
-            <rect class="hot" x="211" y="26" width="96" height="68"/><text x="259" y="67">A-F</text>
-          </svg>
-          <h3>Launch Doctor</h3>
-          <p class="pitch">Checks an app built with AI coding tools before you launch it.</p>
-          <p class="detail">One command looks for common mistakes such as leaked keys, open databases and unverified payment webhooks, then gives an A-F grade and a fix prompt for each problem.</p>
-          <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>Node.js</li><li>CLI</li><li>MCP</li></ul>
-          <p class="card-links">
-            <a href="https://github.com/SHARAJ379/Launch-Doctor">GitHub<span class="sr-only">: Launch Doctor</span></a>
-            <a href="https://www.npmjs.com/package/launch-doctor">npm<span class="sr-only">: launch-doctor</span></a>
-          </p>
+          <p class="window-bar"><span class="window-dots" aria-hidden="true"></span>~/launch-doctor</p>
+          <div class="card-stage">
+            <!-- A pulse that ends in a grade. -->
+            <svg class="card-art" viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+              <path class="wire" d="M-900 85H62l18-56 34 104 26-74 14 26h56"/>
+              <path class="pop" d="m196 20 114-10 9 118-114 10Z"/><text class="on-pop" x="258" y="91" text-anchor="middle" transform="rotate(-5 258 74)">A-F</text>
+            </svg>
+          </div>
+          <div class="card-text">
+            <h3>Launch Doctor</h3>
+            <p class="pitch">Checks an app built with AI coding tools before you launch it.</p>
+            <p class="detail">One command looks for common mistakes such as leaked keys, open databases and unverified payment webhooks, then gives an A-F grade and a fix prompt for each problem.</p>
+            <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>Node.js</li><li>CLI</li><li>MCP</li></ul>
+            <p class="card-links">
+              <a href="https://github.com/SHARAJ379/Launch-Doctor">GitHub<span class="sr-only">: Launch Doctor</span></a>
+              <a href="https://www.npmjs.com/package/launch-doctor">npm<span class="sr-only">: launch-doctor</span></a>
+            </p>
+          </div>
         </article>
 
         <article class="card" id="twin" tabindex="-1">
-          <svg class="card-art" viewBox="0 0 320 120" aria-hidden="true" focusable="false">
-            <rect x="1" y="6" width="150" height="46"/><text x="76" y="34">A: 200</text>
-            <rect class="hot" x="1" y="68" width="150" height="46"/><text x="76" y="96">B: 401</text>
-            <path d="M151 29h60v62h-60M211 60h36"/><text x="278" y="65">A ≠ B</text>
-          </svg>
-          <h3>Twin</h3>
-          <p class="pitch">Runs two copies of your app and shows you where they disagree.</p>
-          <p class="detail">A CLI that replays a user flow across two instances behind a round-robin proxy, can restart one mid-flow, and reports where they disagree, with file:line and a fix prompt.</p>
-          <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>Node.js</li><li>CLI</li><li>MIT</li></ul>
-          <p class="card-links">
-            <a href="https://github.com/SHARAJ379/Twin">GitHub<span class="sr-only">: Twin</span></a>
-            <a href="https://www.npmjs.com/package/@sharaj379/twin">npm<span class="sr-only">: Twin</span></a>
-          </p>
+          <p class="window-bar"><span class="window-dots" aria-hidden="true"></span>~/twin</p>
+          <div class="card-stage">
+            <!-- Two copies of one app, and their different answers. -->
+            <svg class="card-art" viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+              <path class="figure" d="M0 0h184v90H0Z"/><path class="ground" d="M11 11h8v8h-8Zm15 0h8v8h-8Zm15 0h8v8h-8Z"/><text class="on-figure" x="13" y="74">A: 200</text>
+              <path class="pop" d="M136 60h184v90H136Z"/><path class="on-pop" d="M147 71h8v8h-8Zm15 0h8v8h-8Zm15 0h8v8h-8Z"/><text class="on-pop" x="149" y="134">B: 401</text>
+              <text x="212" y="42">A</text><path class="figure" d="M246 17h36v6h-36Zm0 13h36v6h-36Zm21-21h7l-13 35h-7Z"/><text x="294" y="42">B</text>
+            </svg>
+          </div>
+          <div class="card-text">
+            <h3>Twin</h3>
+            <p class="pitch">Runs two copies of your app and shows you where they disagree.</p>
+            <p class="detail">A CLI that replays a user flow across two instances behind a round-robin proxy, can restart one mid-flow, and reports where they disagree, with file:line and a fix prompt.</p>
+            <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>Node.js</li><li>CLI</li><li>MIT</li></ul>
+            <p class="card-links">
+              <a href="https://github.com/SHARAJ379/Twin">GitHub<span class="sr-only">: Twin</span></a>
+              <a href="https://www.npmjs.com/package/@sharaj379/twin">npm<span class="sr-only">: Twin</span></a>
+            </p>
+          </div>
         </article>
 
         <article class="card" id="bordermesh" tabindex="-1">
-          <svg class="card-art" viewBox="0 0 320 120" aria-hidden="true" focusable="false">
-            <rect x="1" y="32" width="56" height="56"/><path d="M57 60h27"/>
-            <rect x="84" y="32" width="56" height="56"/><path d="M140 60h27"/>
-            <rect x="167" y="32" width="56" height="56"/><path d="M223 60h27"/>
-            <rect class="hot" x="250" y="32" width="56" height="56"/><path class="hot" d="m266 60 9 10 16-20"/>
-          </svg>
-          <h3>BorderMesh</h3>
-          <p class="pitch">An AI fake identity and document screening prototype for Smart India Hackathon 2026 (SIH26188).</p>
-          <p class="detail">Includes face-embedding duplicate detection, a SHA-256 audit chain that can be anchored on Ethereum Sepolia, a public no-login verification page and a DPDP Act compliance dashboard.</p>
-          <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>PyTorch</li><li>OpenCV</li><li>React</li></ul>
-          <!-- When the repo goes public, replace the span with:
-          <a href="https://github.com/SHARAJ379/Border-Mesh">GitHub<span class="sr-only">: BorderMesh</span></a> -->
-          <p class="card-links"><span class="private">Private repo</span></p>
+          <p class="window-bar"><span class="window-dots" aria-hidden="true"></span>~/border-mesh</p>
+          <div class="card-stage">
+            <!-- Records in a chain, the last one checked. It comes in from the left edge. -->
+            <svg class="card-art" viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+              <path class="wire" d="M-900 75h1160"/><path class="figure" d="M68 20h110v110H68ZM-76 20H34v110H-76Zm-144 0h110v110h-110Zm-144 0h110v110h-110Z"/><path class="pop" d="M212 20h110v110H212Z"/>
+              <path class="ground" d="M84 40h78v11H84Zm0 21h56v11H84Zm0 21h68v11H84Zm0 21h40v11H84ZM-60 40H2v11h-62Zm0 21h78v11h-78Zm0 21h36v11h-36Zm0 21h64v11h-64Z"/>
+              <path class="tick" d="m240 77 19 20 35-44"/>
+            </svg>
+          </div>
+          <div class="card-text">
+            <h3>BorderMesh</h3>
+            <p class="pitch">An AI fake identity and document screening prototype for Smart India Hackathon 2026 (SIH26188).</p>
+            <p class="detail">Includes face-embedding duplicate detection, a SHA-256 audit chain that can be anchored on Ethereum Sepolia, a public no-login verification page and a DPDP Act compliance dashboard.</p>
+            <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>PyTorch</li><li>OpenCV</li><li>React</li></ul>
+            <!-- When the repo goes public, replace the span with:
+            <a href="https://github.com/SHARAJ379/Border-Mesh">GitHub<span class="sr-only">: BorderMesh</span></a> -->
+            <p class="card-links"><span class="private">Private repo</span></p>
+          </div>
         </article>
       </div>
     </section>

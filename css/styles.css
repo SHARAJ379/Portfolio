@@ -326,23 +326,46 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 .tags li { padding: 0.15rem 0.6rem; border: 1px solid var(--line); }
 
-/* ---------- Projects ---------- */
-.projects { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; }
+/* ---------- Projects: four equal app windows ----------
+   Text always sits on the panel. The only colour is in .card-stage, which holds a picture now and
+   will run the demo of the project: it grows if the demo needs more room. */
+.projects { display: grid; gap: clamp(1.25rem, 2vw, 2rem); }
 .card {
-  grid-column: span 7;
   position: relative; isolation: isolate; overflow: clip;
   display: flex; flex-direction: column;
-  padding: clamp(1.25rem, 2.5vw, 2rem);
   background: var(--panel); border: 1px solid var(--line);
 }
-.card:nth-child(4n + 2), .card:nth-child(4n + 3) { grid-column: span 5; }
-.card:target { border-color: var(--accent); }
-.card-art { width: 100%; max-width: 20rem; height: auto; margin-bottom: 2rem; fill: none; stroke: var(--control); stroke-width: 2; overflow: visible; }
-.card-art text { fill: var(--text); stroke: none; font: 500 18px var(--mono); text-anchor: middle; }
-.card-art .hot { stroke: var(--accent); }
+.card:target { outline: 3px solid var(--accent); outline-offset: 4px; }
+.window-bar { display: flex; align-items: center; gap: 0.85rem; padding: 0.35rem 1rem; background: var(--soft); color: var(--muted); }
+/* Three dots, drawn flat and in one quiet tone: they are not buttons. */
+.window-dots { width: 0.5rem; height: 0.5rem; margin-right: 1.6rem; border-radius: 50%; background: var(--rail); box-shadow: 0.8rem 0 var(--rail), 1.6rem 0 var(--rail); }
+/* --ground is the colour of the picture, --figure is drawn on it, --pop stands out. */
+.card-stage {
+  --ground: var(--accent); --figure: var(--on-accent); --pop: var(--second); --on-pop: var(--on-second);
+  --edge: clamp(1.25rem, 3vw, 3rem);
+  position: relative; aspect-ratio: 4 / 3; overflow: clip; background: var(--ground);
+}
+#launch-doctor .card-stage, #twin .card-stage { --ground: var(--second); --figure: var(--on-second); --pop: var(--accent); --on-pop: var(--on-accent); }
+#chameleon .card-stage { --edge: 0px; background: none; }
+.card-text { flex: auto; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem, 2vw, 2rem); }
 .card h3 { font: 800 var(--size-xl)/1 var(--display); text-transform: uppercase; }
-.pitch { max-width: 46ch; margin-top: 0.75rem; font-size: var(--size-m); line-height: 1.5; font-weight: 500; }
-.detail { max-width: 60ch; margin-top: 0.75rem; color: var(--muted); }
+@media (min-width: 56.01rem) {
+  .projects { grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; }
+  .card-stage { aspect-ratio: 2; }
+}
+.card-art { position: absolute; inset: var(--edge); width: calc(100% - 2 * var(--edge)); height: calc(100% - 2 * var(--edge)); overflow: visible; }
+.card-art .figure { fill: var(--figure); }
+.card-art .ground { fill: var(--ground); }
+.card-art .shade { fill: color-mix(in srgb, var(--ground), #000 22%); }
+.card-art .pop { fill: var(--pop); }
+.card-art .on-pop { fill: var(--on-pop); }
+.card-art .wire { fill: none; stroke: var(--figure); stroke-width: 9; }
+.card-art .tick { fill: none; stroke: var(--on-pop); stroke-width: 13; }
+.card-art text { fill: var(--figure); font: 800 46px var(--display); }
+.card-art .on-figure { fill: var(--ground); }
+#chameleon text { font-size: clamp(2.5rem, 4.4vw, 4.5rem); }
+.pitch { margin-top: 0.75rem; font-size: var(--size-m); line-height: 1.5; font-weight: 500; text-wrap: pretty; }
+.detail { max-width: 60ch; margin-top: 0.75rem; color: var(--muted); text-wrap: pretty; }
 .card-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: auto; padding-top: 1.25rem; }
 .card-links a, .private { display: inline-block; padding-block: 0.6rem; font-weight: 500; }
 .card-links a { color: var(--accent); }
@@ -387,13 +410,6 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 
 .motion-toggle { min-height: 3rem; padding: 0; background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 0.25em; }
 .motion-toggle:hover { color: var(--accent); }
-
-.card-spot {
-  position: absolute; z-index: -1; top: -16rem; left: -16rem; width: 32rem; height: 32rem;
-  background: radial-gradient(closest-side, var(--soft), transparent);
-  opacity: 0; transition: opacity 0.3s; pointer-events: none;
-}
-.card.is-lit .card-spot { opacity: 0.8; }
 
 .chips li::before, .chips li::after { content: ""; position: absolute; z-index: -1; transform-origin: left; }
 .chips li::before { inset: 0; background: var(--soft); }
@@ -461,7 +477,6 @@ body { position: relative; }
   .role { max-width: 24ch; min-height: 2.7em; }
   .role-now { font-size: 1.4em; line-height: 1.93; } /* one large line in the space of two */
   .hero { min-height: 0; }
-  .card, .card:nth-child(4n + 2), .card:nth-child(4n + 3) { grid-column: 1 / -1; }
 }
 @media (max-width: 22rem) {
   .brand span { display: none; }
