@@ -277,28 +277,66 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 .tags li { padding: 0.15rem 0.6rem; border: 1px solid var(--line); }
 
-/* ---------- Projects ---------- */
-.projects { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; }
+/* ---------- Projects: one block of colour per project ----------
+   --card and --ink are its colours, --tag a tone between them. --pop stands out in its picture.
+   .card-stage holds the picture now and will hold the demo of the project: it grows with what is in it. */
+.projects { display: grid; gap: clamp(1rem, 1.8vw, 1.75rem); }
 .card {
-  grid-column: span 7;
+  --card: var(--accent); --ink: var(--on-accent); --pop: var(--second); --on-pop: var(--on-second);
+  --tag: color-mix(in srgb, var(--card), #000 12%);
+  --pad: clamp(1.25rem, 2.6vw, 2.75rem);
   position: relative; isolation: isolate; overflow: clip;
   display: flex; flex-direction: column;
-  padding: clamp(1.25rem, 2.5vw, 2rem);
-  background: var(--panel); border: 1px solid var(--line);
+  background: var(--card); color: var(--ink);
 }
-.card:nth-child(4n + 2), .card:nth-child(4n + 3) { grid-column: span 5; }
-.card:target { border-color: var(--accent); }
-.card-art { width: 100%; max-width: 20rem; height: auto; margin-bottom: 2rem; fill: none; stroke: var(--control); stroke-width: 2; overflow: visible; }
-.card-art text { fill: var(--text); stroke: none; font: 500 18px var(--mono); text-anchor: middle; }
-.card-art .hot { stroke: var(--accent); }
-.card h3 { font: 800 var(--size-xl)/1 var(--display); text-transform: uppercase; }
+#launch-doctor { --card: var(--second); --ink: var(--on-second); }
+#twin { --card: var(--text); --ink: var(--bg); }
+#bordermesh { --card: var(--panel); --ink: var(--text); }
+#twin, #bordermesh { --pop: var(--accent); --on-pop: var(--on-accent); }
+[data-theme="dark"] #bordermesh { --card: var(--soft); }
+[data-theme="light"] #chameleon { --shine: #fff1; } /* little, so the words on it stay readable */
+[data-theme="dark"] #bordermesh, [data-theme="light"] #twin { --tag: color-mix(in srgb, var(--card), #fff 12%); }
+.card :focus-visible { outline-color: var(--ink); }
+.card:target { outline: 4px solid var(--second-text); outline-offset: 5px; }
+.card-stage { padding: var(--pad) var(--pad) 0; }
+.card-text { flex: auto; display: flex; flex-direction: column; align-items: flex-start; padding: var(--pad); }
+.card h3 { font: 800 clamp(2.75rem, 5vw, 5rem)/0.95 var(--display); text-transform: uppercase; }
+#chameleon .card-stage { flex: 1 0 17rem; display: grid; padding: 0; } /* the picture takes all the spare room */
+#chameleon .card-text { flex: none; }
+#chameleon h3 { font-size: clamp(3.25rem, 17vw, 4.5rem); }
+#chameleon .pitch { font-size: var(--size-l); line-height: 1.4; }
+@media (min-width: 56.01rem) {
+  .projects { grid-template-columns: 1fr 1fr; }
+  #chameleon, #bordermesh { grid-column: 1 / -1; }
+  #chameleon .card-stage { flex-basis: 26rem; }
+  #chameleon h3 { font-size: clamp(4.5rem, 9.4vw, 10rem); }
+  #bordermesh { display: grid; grid-template-columns: 5fr 7fr; align-items: center; }
+  #bordermesh .card-stage { order: 1; padding: var(--pad); }
+}
+@media (min-width: 72.01rem) {
+  .projects { grid-template-columns: 7fr 5fr; }
+  #chameleon { grid-area: 1 / 1 / 3; }
+}
+.card-art { display: block; width: 100%; height: 100%; }
+.card-art .deep { fill: var(--ink); }
+.card-art .tone { fill: var(--card); }
+.card-art .soft { fill: var(--tag); }
+.card-art .pop { fill: var(--pop); }
+.card-art .dark { fill: var(--on-pop); }
+.card-art .pale { fill: #fffaed; }
+.card-art .wire { fill: none; stroke: var(--ink); stroke-width: 9; }
+.card-art .tick { fill: none; stroke: var(--on-pop); stroke-width: 17; }
+.card-art text { fill: var(--ink); font: 800 46px var(--display); }
+.card-art .on-deep { fill: var(--card); }
+.card-art .on-dark { fill: var(--pop); }
+.card-art .on-pop { fill: var(--on-pop); }
+#chameleon text { font-size: clamp(3rem, 6vw, 6rem); }
+.pitch, .detail { text-wrap: pretty; }
 .pitch { max-width: 46ch; margin-top: 0.75rem; font-size: var(--size-m); line-height: 1.5; font-weight: 500; }
-.detail { max-width: 60ch; margin-top: 0.75rem; color: var(--muted); }
+.detail { max-width: 60ch; margin-top: 0.75rem; }
 .card-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: auto; padding-top: 1.25rem; }
 .card-links a, .private { display: inline-block; padding-block: 0.6rem; font-weight: 500; }
-.card-links a { color: var(--accent); }
-.card-links a:hover { color: var(--text); }
-.private { color: var(--muted); }
+.card .tags li { background: var(--tag); }
 
 /* ---------- Stack ---------- */
 .stack { display: grid; gap: 2.5rem; }
@@ -347,7 +385,7 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 
 .card-spot {
   position: absolute; z-index: -1; top: -16rem; left: -16rem; width: 32rem; height: 32rem;
-  background: radial-gradient(closest-side, var(--soft), transparent);
+  background: radial-gradient(closest-side, var(--shine, #fff5), transparent);
   opacity: 0; transition: opacity 0.3s; pointer-events: none;
 }
 .card.is-lit .card-spot { opacity: 0.8; }
@@ -382,7 +420,6 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
   .role { max-width: 24ch; min-height: 2.7em; }
   .role-now { font-size: 1.4em; line-height: 1.93; } /* one large line in the space of two */
   .hero { min-height: 0; }
-  .card, .card:nth-child(4n + 2), .card:nth-child(4n + 3) { grid-column: 1 / -1; }
 }
 @media (max-width: 48rem) {
   .entry { grid-template-columns: minmax(0, 1fr); }
