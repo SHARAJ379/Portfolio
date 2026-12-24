@@ -1,0 +1,23 @@
+/* The Twin demo: two copies side by side, one sentence, one or two buttons. */
+[data-demo="twin"] .demo { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 0.6rem; padding: 0.4rem 1rem 0.9rem; background: var(--ground); color: var(--figure); }
+.twin-label { display: flex; justify-content: space-between; gap: 1rem; font-weight: 500; }
+.twin-label a { color: inherit; }
+.twin-copies { display: grid; grid-template-columns: minmax(0, 1fr) clamp(1.75rem, 12cqw, 5rem) minmax(0, 1fr); align-items: stretch; }
+.twin-sign { align-self: center; text-align: center; font: 800 min(12cqw, 5rem)/1 var(--display); }
+.copy { display: grid; grid-template: minmax(0, 1fr) auto / auto 1fr; align-items: center; padding: 0.25rem clamp(0.5rem, 2.5cqw, 1rem) 0.35rem; background: var(--figure); color: var(--ground); }
+.copy h4 { margin: 0; font: 800 min(24cqh, 14cqw, 5rem)/1 var(--display); }
+.copy-answer { justify-self: end; font: 800 min(24cqh, 14cqw, 5rem)/1 var(--display); }
+.copy-memory { grid-column: 1 / -1; line-height: 1.4; white-space: nowrap; }
+.copy[data-answer="401"] { background: var(--pop); color: var(--on-pop); }
+.twin-line { min-height: 2.7em; line-height: 1.35; text-wrap: pretty; }
+.twin-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.twin-actions button { min-height: 2.75rem; padding: 0 0.6rem; background: none; border: 2px solid var(--figure); color: var(--figure); font-weight: 600; }
+.twin-actions .is-main { background: var(--figure); color: var(--ground); }
+.twin-actions button:focus-visible { outline-color: var(--figure); }
+.twin-request { position: absolute; left: 0; top: 0; z-index: 1; padding: 0.2rem 0.6rem; background: var(--pop); color: var(--on-pop); font-weight: 600; white-space: nowrap; pointer-events: none; }
+@container (width < 24rem) { .copy-memory b { display: block; } .twin-label { font-size: 1rem; } }
+@container (width < 19rem) { .twin-more { display: none; } .twin-line { min-height: 4.05em; } }
+@container (width > 32rem) {
+  .twin-line { min-height: 1.35em; }
+  .twin-actions button { padding: 0 1.25rem; }
+}
