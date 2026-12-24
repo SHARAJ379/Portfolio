@@ -20,7 +20,7 @@ Then open http://localhost:8000. Use a server rather than opening the file direc
 
 ## Colours
 
-The palette is Paper and Ink. The light theme is warm paper with red and blue, the dark one is charcoal with red and sand. Both themes are set at the top of `css/styles.css`, where a comment says what each colour is for. The page's background colour is also written in two places CSS cannot reach: the `theme-color` line in `index.html` and `BAR_COLOR` in `js/theme.js`, which tint the browser's address bar.
+The palette is Paper and Ink. The light theme is warm paper with red and blue, the dark one is charcoal with red and sand. Every new visitor gets the light theme, whatever their device is set to. The site remembers dark once someone picks it. Both themes are set at the top of `css/styles.css`, where a comment says what each colour is for. The page's background colour is also written in two files CSS cannot reach: the `theme-color` line and the early script in `index.html`, and `BAR_COLOR` in `js/theme.js`, which tint the browser's address bar.
 
 ## The particle name
 

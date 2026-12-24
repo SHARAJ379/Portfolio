@@ -3,7 +3,7 @@ import { motionAllowed } from "./motion.js";
 const BAR_COLOR = { dark: "#17181a", light: "#f4ecdc" };
 const root = document.documentElement;
 
-export const currentTheme = () => (root.dataset.theme === "light" ? "light" : "dark");
+export const currentTheme = () => (root.dataset.theme === "dark" ? "dark" : "light");
 
 export function setTheme(theme) {
   root.dataset.theme = theme;
@@ -12,10 +12,15 @@ export function setTheme(theme) {
 }
 
 // The new theme spreads as a circle from the button. Without view transitions, or without motion, it
-// is simply there.
+// is simply there. Returns the new theme, because the page may only change a moment later.
 export function toggleTheme() {
-  const change = () => setTheme(currentTheme() === "dark" ? "light" : "dark");
-  if (!document.startViewTransition || !motionAllowed()) return change();
+  const other = () => (currentTheme() === "dark" ? "light" : "dark");
+  const change = () => setTheme(other());
+  const next = other();
+  if (!document.startViewTransition || !motionAllowed()) {
+    change();
+    return next;
+  }
   const box = document.querySelector("[data-theme-toggle]").getBoundingClientRect();
   const [x, y] = [box.left + box.width / 2, box.top + box.height / 2];
   const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
@@ -27,6 +32,7 @@ export function toggleTheme() {
   )).catch(() => { /* skipped, for instance by a second press: the theme has changed all the same */ });
   transition.finished.finally(() => { if (transition === latest) delete root.dataset.themeChange; });
   latest = transition;
+  return next;
 }
 let latest = null;
 

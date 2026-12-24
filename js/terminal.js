@@ -1,4 +1,4 @@
-import { currentTheme, setTheme, toggleTheme } from "./theme.js";
+import { setTheme, toggleTheme } from "./theme.js";
 import { shake } from "./particles/index.js";
 import { goTo } from "./navigate.js";
 
@@ -44,8 +44,7 @@ const COMMANDS = {
   theme: { about: "switch between dark and light", run: (choice) => {
     if (choice === "dark" || choice === "light") setTheme(choice);
     else if (choice) return ["usage: theme [dark|light]"];
-    else toggleTheme();
-    return [`Theme set to ${currentTheme()}.`];
+    return [`Theme set to ${choice || toggleTheme()}.`];
   } },
   clear: { about: "empty the terminal", run: () => null },
   whoami: { run: () => [text("#name").replace(/\s+/g, " ")] },
