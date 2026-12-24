@@ -95,7 +95,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .skip-link:hover { color: var(--on-accent); }
 .skip-link:focus { transform: none; }
 
-.command { color: var(--muted); }
+.command { color: var(--muted); white-space: nowrap; }
 .command::before { content: "$ "; color: var(--accent); }
 
 /* ---------- Header ---------- */
@@ -219,7 +219,29 @@ h1 [data-line] + [data-line] { color: var(--accent); }
 .section-head { align-self: start; }
 h2 { font: 800 clamp(3.25rem, 6vw, 5.5rem)/0.95 var(--display); text-transform: uppercase; margin-top: 0.5rem; }
 h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
-.statement { max-width: 36ch; font-size: var(--size-l); line-height: 1.45; text-wrap: pretty; }
+
+/* ---------- About: a band of colour, with the title standing on it and the pin stuck in it ----------
+   All the text is on the band. It is solid, so the flakes fall behind it. */
+#about { display: block; padding: 0; }
+#about .section-head {
+  display: grid; grid-template: 1fr auto / 1fr auto; column-gap: 1rem; align-items: end;
+  padding: 2rem var(--gutter) 0;
+}
+#about h2 { grid-row: 2; line-height: 0.76; margin-top: 1rem; } /* no room below the letters, so they stand on the edge */
+#about .form { grid-area: 1 / 2 / 3; height: min(125vw - 16rem, clamp(12rem, 27vw, 26rem)); margin: 0 0 clamp(-1.5rem, -1.7vw, -0.75rem); }
+.band {
+  position: relative; /* in front of the pin's tip */
+  display: grid; gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(2rem, 4vw, 4.5rem) var(--gutter);
+  background: var(--accent); color: var(--on-accent);
+}
+.statement { font-size: clamp(1.25rem, 1.75vw, 1.875rem); line-height: 1.5; text-wrap: pretty; }
+.statement-lead { display: block; margin-bottom: 0.15em; font: 800 clamp(3.25rem, 9vw, 9.5rem)/0.92 var(--display); text-transform: uppercase; text-wrap: balance; }
+.statement-place { font-size: var(--size-l); line-height: 1.4; }
+@media (min-width: 56.01rem) {
+  /* The sentence about Bangalore stands right under the pin, which is 0.8 times as wide as it is high. */
+  .band { grid-template-columns: minmax(0, 1fr) calc(0.8 * clamp(12rem, 27vw, 26rem)); }
+}
 
 /* ---------- Forms: the name and one symbol per section ----------
    These are real text and SVG. While the particles run they stand in for them. */

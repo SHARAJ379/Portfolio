@@ -26,6 +26,7 @@ The name and each section's symbol are ordinary text and SVG, marked `data-form`
 | `forms.js` | turns text or SVG into flakes |
 | `shaders.js`, `engine.js` | the physics and the drawing, on the graphics card |
 | `input.js` | cursor, touch and taps |
+| `words.js` | finds the words with open ground behind them; the drawing leaves flakes out there |
 | `quality.js` | steps down when frames run slow |
 
 To change a symbol, edit its SVG. Paths with `class="hot"` use the accent colour.

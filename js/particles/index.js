@@ -6,9 +6,12 @@ import { createEngine } from "./engine.js";
 import { order, trace } from "./forms.js";
 import { createInput } from "./input.js";
 import { createQuality } from "./quality.js";
+import { WORDS } from "./shaders.js";
+import { findWords } from "./words.js";
 
 const STEP = 1 / 90;       // s, the longest physics step
 const PAUSE = 180;         // ms without scrolling before the flakes gather in one form
+const LOOK = 100;          // ms between two looks at where the words are, while the page rests
 const FALL = 1500;         // ms to keep drawing once every form is off screen
 const IDLE = 20000;        // ms without input before the loop sleeps
 const CALM = 2000;         // ms before that, the shimmer starts to fade
@@ -28,6 +31,7 @@ export function initParticles() {
   let engine = null;  // null until it is made, and again after a lost context
   let shapes = null;  // the traced forms, null when they have to be traced again
   let broken = false; // this browser cannot do it, or not fast enough
+  let words = [];     // pieces of text with open ground behind them
   let greeted = false;
   let view = {};
   let colors = {};
@@ -68,6 +72,26 @@ export function initParticles() {
       const gap = (scrolling ? at[name] : at.fuller) - dials[name];
       dials[name] += Math.abs(gap) < 0.004 ? gap : gap * blend;
     }
+  };
+
+  // The boxes of the words in view, as the drawing wants them. Unused places lie far away.
+  // Words only move while the page scrolls and shortly after. At rest, a look now and then is enough.
+  const range = document.createRange();
+  let boxes = null;
+  let looked = 0; // ms
+  const wordsOnScreen = (now) => {
+    if (boxes && now - lastScrolled > 1000 && now - looked < LOOK) return boxes;
+    looked = now;
+    boxes = new Float32Array(WORDS * 4).fill(-1e4);
+    let found = 0;
+    for (const element of words) {
+      range.selectNodeContents(element);
+      const box = range.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > innerHeight || !box.width) continue;
+      boxes.set([box.left, box.top, box.right, box.bottom], found * 4);
+      if (++found === WORDS) break;
+    }
+    return boxes;
   };
 
   const holderBox = () => locate().boxes[Number(dials.leave > 0.5 && dials.join > 0.5)];
@@ -128,7 +152,7 @@ export function initParticles() {
     for (let i = 0; i < steps; i++) {
       engine.step(at.from, at.from + 1, { ...shared, ...touch, uDt: seconds / steps, uScroll: i ? 0 : scroll });
     }
-    engine.draw(at.from, at.from + 1, { ...shared, ...colors, uCalm: shimmer });
+    engine.draw(at.from, at.from + 1, { ...shared, ...colors, uCalm: shimmer, uWords: wordsOnScreen(now) });
 
     showFlakes(); // in the same frame as the first drawing, so the hand-over cannot be seen
     quality.watch(passed);
@@ -215,6 +239,7 @@ export function initParticles() {
     if (broken || outdated()) return;
 
     readColors();
+    words = findWords();
     const at = locate();
     Object.assign(dials, { from: at.from, leave: at.fuller, join: at.fuller });
     engine.settle(shapes[at.from + at.fuller], corner(at.boxes[at.fuller]));
