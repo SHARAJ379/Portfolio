@@ -141,11 +141,11 @@
           <path class="hot" d="M14 0a14 14 0 1 1 0 28A14 14 0 1 1 14 0Zm52 0a14 14 0 1 1 0 28 14 14 0 1 1 0-28Z"/>
         </svg>
       </div>
-      <div class="section-body">
-        <ol class="timeline">
+      <!-- js/timeline.js draws one line through the dots and into the hackathon block. -->
+      <div class="timeline" data-timeline>
+        <ol>
           <li class="entry is-present">
-            <span class="entry-line" aria-hidden="true"></span>
-            <span class="entry-pulse" aria-hidden="true"></span>
+            <span class="entry-dot" aria-hidden="true"></span>
             <p class="entry-dates">Aug 2026 - Present</p>
             <div class="entry-main">
               <h3>Research Intern</h3>
@@ -156,8 +156,7 @@
             </div>
           </li>
           <li class="entry is-present">
-            <span class="entry-line" aria-hidden="true"></span>
-            <span class="entry-pulse" aria-hidden="true"></span>
+            <span class="entry-dot" aria-hidden="true"></span>
             <p class="entry-dates">Aug 2026 - Present</p>
             <div class="entry-main">
               <h3>Product Advisor</h3>
@@ -168,6 +167,7 @@
             </div>
           </li>
           <li class="entry">
+            <span class="entry-dot" aria-hidden="true"></span>
             <p class="entry-dates">Jan 2026 - Feb 2026</p>
             <div class="entry-main">
               <h3>Artificial Intelligence Intern</h3>
@@ -183,7 +183,7 @@
         </ol>
         <div class="highlight">
           <h3>Smart India Hackathon 2026</h3>
-          <p>Team captain, team Syntax-Squad. Selected for SIH26188.</p>
+          <p>Team captain, team <span class="nowrap">Syntax-Squad</span>. Selected for SIH26188.</p>
         </div>
       </div>
     </section>

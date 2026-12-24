@@ -239,6 +239,21 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
   #contact .section-body { grid-area: 3 / 1; align-self: end; margin-top: 2.5rem; }
   #contact .form { grid-area: 1 / 2 / 4; margin: 0; font-size: clamp(20rem, 38vw, 34rem); line-height: 0.9; }
 }
+/* Experience: the fork stands to the right, and the title fits under its left arm. */
+#experience .section-head { display: grid; grid-template: auto auto / minmax(0, 1fr); }
+#experience h2 { grid-area: 2 / 1; align-self: end; }
+#experience .form { grid-area: 2 / 1; justify-self: end; height: clamp(7.5rem, 100vw - 12.5rem, 12rem); margin-top: 1rem; }
+@media (min-width: 56.01rem) {
+  /* On wide screens it is taller, and the hackathon block stands below it. */
+  #experience, #experience .timeline { --fork: clamp(12rem, 34vw, 36rem); grid-template-columns: minmax(0, 1fr) calc(0.8 * var(--fork)); row-gap: 0; }
+  #experience .section-head { display: contents; }
+  #experience .command, #experience h2 { grid-area: auto / 1; }
+  #experience .form { grid-area: 1 / 2 / 4; margin: 0; height: var(--fork); }
+  #experience .timeline { grid-area: 3 / 1 / 4 / 3; display: grid; column-gap: inherit; margin-top: clamp(2rem, 4vw, 4rem); }
+  .timeline .entry.is-present { --role: clamp(4rem, 6.6vw + 1.3rem, 8.5rem); }
+  .timeline .entry:last-child { padding-bottom: clamp(8rem, 12vw, 12rem); }
+  .timeline .highlight { grid-column: 2; align-self: end; }
+}
 .particles { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; visibility: hidden; }
 @media screen {
   [data-particles="live"] .particles { visibility: visible; }
@@ -250,29 +265,40 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 }
 @media (pointer: coarse) { [data-particles="live"] [data-form] { -webkit-user-select: none; user-select: none; } }
 
-/* ---------- Experience ---------- */
-.entry {
-  position: relative;
-  display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0.25rem 1.5rem;
-  padding: 0 0 3rem 2rem;
-}
-.entry::before {
-  content: ""; position: absolute; left: 0.3125rem; top: 0.8rem; bottom: -0.8rem;
-  width: 2px; background: var(--rail);
-}
-.entry:last-child::before { display: none; }
-.entry::after {
-  content: ""; position: absolute; left: 0; top: 0.5rem;
-  width: 0.75rem; height: 0.75rem; border-radius: 50%;
-  background: var(--bg); border: 2px solid var(--control);
-}
-.entry.is-present::after { background: var(--second); border-color: var(--second); }
+/* ---------- Experience: the roles are the largest thing here ----------
+   One line runs down the left side, through a dot per role, and ends in the hackathon block. */
+.timeline { --indent: clamp(2.25rem, 5vw, 5.5rem); --dot: clamp(1.125rem, 1.7vw, 1.625rem); position: relative; }
+.entry { --role: clamp(2.375rem, 4.6vw, 5rem); position: relative; padding: 0 0 clamp(2.5rem, 4.4vw, 4.5rem) var(--indent); }
+.entry.is-present { --role: clamp(2.5rem, 12.6vw, 5.5rem); }
+.entry h3 { font: 800 var(--role)/0.95 var(--display); text-transform: uppercase; text-wrap: balance; transition: color 0.5s; }
 .entry-dates { color: var(--muted); }
-.entry-main h3 { margin-top: -0.1em; font: 800 var(--size-xl)/1 var(--display); text-transform: uppercase; text-wrap: balance; }
-.entry-org { margin-top: 0.5rem; font-size: var(--size-m); font-weight: 500; }
-.entry-meta { max-width: 56ch; color: var(--muted); }
+.entry-org { margin-top: 0.6rem; font-size: clamp(1.0625rem, 1.7vw, 1.75rem); line-height: 1.4; font-weight: 500; }
+.entry-meta { max-width: 56ch; margin-top: 0.15rem; color: var(--muted); }
 .entry-description { max-width: 60ch; margin-top: 0.5rem; }
-.highlight { padding: 1.5rem; background: var(--second); color: var(--on-second); }
+/* The dot sits level with the first line of the role. */
+.entry-dot {
+  position: absolute; z-index: 1; left: 0; top: calc(1.65rem + var(--role) * 0.475 - var(--dot) / 2);
+  width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--second); transition: background-color 0.5s;
+}
+.entry-dot::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--second); border-radius: 50%; opacity: 0; }
+/* Without JavaScript the line is a plain one. */
+.entry::before { content: ""; position: absolute; left: calc(var(--dot) / 2 - 2px); top: calc(1.65rem + var(--role) * 0.475); bottom: calc(-1.65rem - var(--role) * 0.475); width: 4px; background: var(--second); }
+.entry:last-child::before { bottom: 0; }
+.highlight { padding: clamp(1.25rem, 2vw, 2rem); background: var(--second); color: var(--on-second); transition: background-color 0.5s, color 0.5s; }
+.highlight h3 { margin-bottom: 0.5rem; font: 800 clamp(1.75rem, 3vw, 3rem)/1 var(--display); text-transform: uppercase; text-wrap: balance; }
+
+/* With it, js/timeline.js draws the line. What it has not reached yet waits in a quieter colour. */
+[data-timeline="drawn"] .entry::before { display: none; }
+.line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: var(--second); stroke-linecap: round; }
+.line-rail { stroke: var(--rail); stroke-width: 2; }
+.line-glow { stroke-width: 16; opacity: 0.08; }
+.line-glow-near { stroke-width: 9; opacity: 0.16; }
+.line-core { stroke-width: 4; }
+.line-comet { transition: opacity 0.6s; }
+.line-tip { fill: #fff; stroke-width: 4; }
+.entry[data-waiting] h3 { color: var(--muted); }
+.entry[data-waiting] .entry-dot { background: var(--control); }
+.highlight[data-waiting] { background: var(--soft); color: var(--text); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 .tags li { padding: 0.15rem 0.6rem; border: 1px solid var(--line); }
@@ -339,12 +365,6 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 .motion-toggle { min-height: 3rem; padding: 0; background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 0.25em; }
 .motion-toggle:hover { color: var(--accent); }
 
-.entry-line {
-  position: absolute; left: 0.3125rem; top: 0.8rem; bottom: -0.8rem; width: 2px;
-  background: var(--second); transform-origin: top;
-}
-.entry-pulse { position: absolute; left: 0; top: 0.5rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--second); opacity: 0; }
-
 .card-spot {
   position: absolute; z-index: -1; top: -16rem; left: -16rem; width: 32rem; height: 32rem;
   background: radial-gradient(closest-side, var(--soft), transparent);
@@ -359,11 +379,11 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .card { transition: transform 0.15s ease-out; }
-  [data-motion="on"] .entry-pulse { animation: pulse 2s ease-out infinite; }
+  [data-motion="on"] .is-present:not([data-waiting]) .entry-dot::after { animation: pulse 2s ease-out infinite; }
 }
 @keyframes pulse {
   from { transform: none; opacity: 0.6; }
-  to { transform: scale(3); opacity: 0; }
+  to { transform: scale(2.6); opacity: 0; }
 }
 
 /* ---------- Smaller screens ---------- */
@@ -383,9 +403,6 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
   .role-now { font-size: 1.4em; line-height: 1.93; } /* one large line in the space of two */
   .hero { min-height: 0; }
   .card, .card:nth-child(4n + 2), .card:nth-child(4n + 3) { grid-column: 1 / -1; }
-}
-@media (max-width: 48rem) {
-  .entry { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 22rem) {
   .brand span { display: none; }
