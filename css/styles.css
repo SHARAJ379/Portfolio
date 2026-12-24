@@ -325,32 +325,39 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
 .tags li { padding: 0.15rem 0.6rem; border: 1px solid var(--line); }
 
 /* ---------- Projects: four equal app windows ----------
-   Text always sits on the panel. The only colour is in .card-stage, which holds a picture now and
-   will run the demo of the project: it grows if the demo needs more room. */
-.projects { display: grid; gap: clamp(1.25rem, 2vw, 2rem); }
+   Text always sits on the panel. The only colour is in .card-stage, which holds a picture. "Try it"
+   puts the demo of the project in its place (js/demos.js). The stage keeps its size, so nothing jumps. */
+.projects { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.25rem, 2vw, 2rem); }
 .card {
   position: relative; isolation: isolate; overflow: clip;
   display: flex; flex-direction: column;
   background: var(--panel); border: 1px solid var(--line);
 }
 .card:target { outline: 3px solid var(--accent); outline-offset: 4px; }
-.window-bar { display: flex; align-items: center; gap: 0.85rem; padding: 0.35rem 1rem; background: var(--soft); color: var(--muted); }
+.window-bar { display: flex; align-items: center; gap: 0.85rem; min-height: 2.75rem; padding: 0.35rem 1rem; background: var(--soft); color: var(--muted); }
 /* Three dots, drawn flat and in one quiet tone: they are not buttons. */
 .window-dots { width: 0.5rem; height: 0.5rem; margin-right: 1.6rem; border-radius: 50%; background: var(--rail); box-shadow: 0.8rem 0 var(--rail), 1.6rem 0 var(--rail); }
 /* --ground is the colour of the picture, --figure is drawn on it, --pop stands out. */
 .card-stage {
   --ground: var(--accent); --figure: var(--on-accent); --pop: var(--second); --on-pop: var(--on-second);
   --edge: clamp(1.25rem, 3vw, 3rem);
-  position: relative; aspect-ratio: 4 / 3; overflow: clip; background: var(--ground);
+  position: relative; width: 100%; aspect-ratio: 4 / 3; min-height: 20rem; overflow: clip; background: var(--ground);
 }
 #launch-doctor .card-stage, #twin .card-stage { --ground: var(--second); --figure: var(--on-second); --pop: var(--accent); --on-pop: var(--on-accent); }
 #chameleon .card-stage { --edge: 0px; background: none; }
 .card-text { flex: auto; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem, 2vw, 2rem); }
 .card h3 { font: 800 var(--size-xl)/1 var(--display); text-transform: uppercase; }
 @media (min-width: 56.01rem) {
-  .projects { grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
   .card-stage { aspect-ratio: 2; }
 }
+.demo-toggle { align-self: stretch; margin: -0.35rem -1rem -0.35rem auto; padding: 0 1.25rem; background: var(--accent); border: 0; color: var(--on-accent); font-weight: 600; }
+.demo-toggle[aria-expanded="true"] { background: var(--text); color: var(--bg); }
+@media (hover: hover) { .demo-toggle:hover { background: var(--text); color: var(--bg); } }
+.demo-toggle:focus-visible { outline-offset: -5px; outline-color: currentcolor; }
+[data-running] .card-art { visibility: hidden; }
+.demo { position: absolute; inset: 0; container-type: size; background: var(--panel); color: var(--text); }
+.demo-failed { padding: 1.5rem; }
 .card-art { position: absolute; inset: var(--edge); width: calc(100% - 2 * var(--edge)); height: calc(100% - 2 * var(--edge)); overflow: visible; }
 .card-art .figure { fill: var(--figure); }
 .card-art .ground { fill: var(--ground); }

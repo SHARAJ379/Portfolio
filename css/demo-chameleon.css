@@ -1,0 +1,25 @@
+/* The Chameleon demo: the picture fills the window, one strip below it holds the sizes and buttons. */
+[data-demo="chameleon"] .demo { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); background: var(--ground); }
+.morph { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 0; contain: size; }
+.morph-label { grid-area: 1 / 1; z-index: 1; place-self: start; display: grid; align-items: center; min-height: 2.75rem; padding: 0 0.75rem; background: var(--panel); color: var(--text); font-weight: 500; }
+.morph-new { grid-area: 1 / 1; z-index: 1; place-self: start end; min-height: 2.75rem; padding: 0 0.75rem; background: var(--panel); border: 2px solid var(--text); color: var(--text); font-weight: 600; }
+.morph-new:focus-visible { outline-offset: -5px; outline-color: currentcolor; }
+.morph-drop { grid-area: 1 / 1; place-self: center; margin-top: 1.75rem; color: var(--on-accent); font: 800 min(13cqw, 6rem)/1 var(--display); text-transform: uppercase; pointer-events: none; }
+[data-state="empty"] .morph { outline: 3px dashed var(--on-accent); outline-offset: -0.75rem; }
+[data-state="empty"] .morph-label { margin: 0.75rem; }
+[data-over] { box-shadow: inset 0 0 0 6px var(--text); }
+.morph-panel { display: grid; gap: 0.5rem; padding: 0.6rem 1rem 0.9rem; background: var(--panel); }
+.morph-line { min-height: 2.7em; line-height: 1.35; font-weight: 500; text-wrap: pretty; }
+.morph-line[data-problem] { color: var(--accent); }
+.morph-bar { height: 0.5rem; background: var(--soft); }
+.morph-bar span { display: block; width: 0; height: 100%; background: var(--accent); }
+.morph-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; min-height: 2.75rem; }
+.morph-actions :is(button, a) { display: grid; place-items: center; min-height: 2.75rem; padding: 0 0.6rem; background: none; border: 2px solid var(--text); color: var(--text); font-weight: 600; text-decoration: none; }
+.morph-actions .is-main { background: var(--text); color: var(--panel); }
+.morph-actions .morph-save { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.morph-actions [hidden], [data-state="empty"] :is([data-to], [data-do="new"]), :is([data-state="ready"], [data-state="done"]) :is([data-do="pick"], [data-do="sample"], .morph-drop) { display: none; }
+@container (width < 21rem) { .morph-new span { display: none; } .morph-drop:has(~ .morph-panel [data-problem]) { display: none; } }
+@container (width > 32rem) {
+  .morph-line { min-height: 1.35em; font-size: var(--size-m); }
+  .morph-actions :is(button, a) { padding: 0 1.25rem; }
+}

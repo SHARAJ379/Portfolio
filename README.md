@@ -45,6 +45,12 @@ gh pr list --state merged --limit 500 --json number,title,url,createdAt,mergedAt
 
 Do not edit the file by hand: it should hold exactly what GitHub returned. (Windows PowerShell can save it in an encoding that browsers cannot read, so use Git Bash there.)
 
+## The demos in the project windows
+
+A project window with `data-demo="name"` in `index.html` gets a "Try it" button. Pressing it loads `js/demos/name.js` and `css/demo-name.css` and shows the demo in place of the picture. `js/demos.js` lets one demo run at a time and tells it to stop when its window leaves the screen.
+
+A demo exports `open(box)`. It fills `box` and returns `stop()`, which ends whatever is moving, and `close()`, which cleans up.
+
 ## Deploy to Cloudflare Pages (main option)
 
 1. In the Cloudflare dashboard, open **Workers & Pages** and select **Create application**.
