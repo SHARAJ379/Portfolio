@@ -395,7 +395,7 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
   /* Three lines, with the @ on its own and far larger. */
   #contact { grid-template: auto auto 1fr / minmax(0, 1fr); }
   .reach { justify-self: start; }
-  .email { --letter: min(20.6vw, 40vh); grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .email { --letter: min((100vw - 2 * var(--gutter)) / 4.46, 40vh); grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .email .form { justify-self: end; margin: 0 0 0.05em; font-size: min(64vw, 38vh); }
   #contact .actions { gap: 0.5rem; }
   #contact .button { padding-inline: 0.8rem; }
