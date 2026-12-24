@@ -408,6 +408,42 @@ h3 { font-size: var(--size-m); line-height: 1.35; font-weight: 600; }
   to { transform: scale(2.6); opacity: 0; }
 }
 
+/* ---------- Behind the page: light, grain and the graph of merged pull requests ----------
+   js/background/ adds these. They lie under everything, and the lines only cross empty ground. */
+:root { --light: #ffffff; --depth: #f9dfa4; --graph: #dfba67; --grain-strength: 9; }
+[data-theme="dark"] { --light: #0c5a60; --depth: #001a1e; --graph: #2a686f; --grain-strength: 14; }
+body, .section-wide::before { background-image: var(--grain, none); background-size: var(--grain-size); }
+body { position: relative; }
+.light, .graph svg { position: absolute; z-index: -2; pointer-events: none; }
+.light { position: fixed; left: -125vmax; top: -125vmax; width: 250vmax; height: 250vmax; will-change: transform; }
+@media (max-width: 56rem) { :root, [data-theme="dark"] { --grain-strength: 8; } }
+.graph { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.graph svg { inset: 0; width: 100%; height: 100%; }
+.graph-line { fill: none; stroke: var(--graph); stroke-width: 1.5; }
+.graph-dot { fill: var(--graph); opacity: 0; }
+.graph-dot[data-reached] { opacity: 1; }
+.graph ol { padding: 0; list-style: none; }
+.graph a { --near: 0; position: absolute; z-index: 1; width: 2rem; height: 2rem; margin: -1rem; border-radius: 50%; pointer-events: auto; }
+.graph a::before, .graph a::after { content: ""; position: absolute; border-radius: 50%; background: var(--second); opacity: var(--near); }
+.graph a::before { inset: calc(50% - 5px); }
+.graph a::after { inset: -0.5rem; background: radial-gradient(closest-side, var(--second), transparent); opacity: calc(var(--near) * 0.35); }
+.graph a span {
+  position: absolute; left: 2.5rem; top: 50%; transform: translateY(-50%); visibility: hidden;
+  width: max-content; max-width: min(22rem, 100vw - 5rem); padding: 0.5rem 0.85rem; background: var(--soft); color: var(--text); line-height: 1.4;
+}
+.graph a.opens-left span { left: auto; right: 2.5rem; }
+.graph a[data-shown], .graph a:focus-visible { --near: 1; }
+.graph a[data-shown] span, .graph a:focus-visible span { visibility: visible; }
+@media (pointer: coarse) { .graph a { pointer-events: none; } .graph a[data-shown] span { pointer-events: auto; } }
+@media print, (forced-colors: active) { .light, .graph { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="on"] .light { animation: light-up 1.5s ease-out; }
+  [data-motion="on"] .graph-dot { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform 0.6s cubic-bezier(0.3, 1.7, 0.5, 1); }
+  [data-motion="on"] .graph-dot[data-reached] { transform: none; }
+}
+
+@keyframes light-up { from { opacity: 0; } }
+
 /* ---------- Smaller screens ---------- */
 @media (max-width: 72rem) {
   .site-header, .site-nav ul { gap: 1rem; }
