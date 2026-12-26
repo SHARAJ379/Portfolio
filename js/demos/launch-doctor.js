@@ -1,6 +1,6 @@
 // Runs eight real checks, one after another, and stamps on the grade that follows from them.
 import { motionAllowed } from "../motion.js";
-import { CHECKS, badExample, grade, thisSite } from "./launch-doctor-checks.js";
+import { CHECKS, badExample, grade, headline, thisSite } from "./launch-doctor-checks.js";
 
 const MARKS = { true: ["✓", "passed"], false: ["✗", "failed"], null: ["?", "not checked"] };
 
@@ -9,6 +9,7 @@ export function open(box) {
     <p class="scan-label">Mini demo, not the <a href="https://github.com/SHARAJ379/Launch-Doctor">full tool</a></p>
     <ol class="scan-list"></ol>
     <div class="scan-side"><p class="scan-what"></p><p class="scan-grade" aria-hidden="true">A-F</p><p class="scan-score"></p></div>
+    <p class="scan-why" aria-hidden="true"></p>
     <pre class="scan-prompt" tabindex="0" aria-label="Fix prompt" hidden></pre>
     <div class="scan-actions">
       <button type="button" class="is-main" data-do="site">Scan<span class="scan-more"> this</span> site</button>
@@ -18,6 +19,7 @@ export function open(box) {
     <p class="sr-only" role="status"></p>`;
   const find = (selector) => box.querySelector(selector);
   const [list, what, stamp, score, prompt, copy, status] = [".scan-list", ".scan-what", ".scan-grade", ".scan-score", ".scan-prompt", '[data-do="copy"]', "[role=status]"].map(find);
+  const why = find(".scan-why"); // hidden from screen readers: the status says it
   let job = 0;      // the newest scan wins
   let hurry = null; // ends the pause between two results
 
@@ -42,6 +44,8 @@ export function open(box) {
     what.textContent = kind === "site" ? "This site" : "Bad example, made up";
     stamp.textContent = "";
     score.textContent = "";
+    why.textContent = "";
+    delete why.dataset.failed;
     status.textContent = "Scanning";
     const lines = rows();
     const page = kind === "site" ? await thisSite() : badExample();
@@ -65,8 +69,10 @@ export function open(box) {
     stamp.dataset.grade = letter;
     score.textContent = `${points}/100`;
     if (motionAllowed() && hurry !== "all") stamp.animate({ transform: ["rotate(-5deg) scale(2.6)", "rotate(-5deg) scale(0.92)", "rotate(-5deg)"], opacity: [0, 1, 1] }, { duration: 340, easing: "ease-in" });
-    const found = problems ? `${problems} to fix: ${results.filter((r) => r.ok === false).map((r) => r.name).join(", ")}` : "nothing to fix";
-    status.textContent = `${what.textContent}: grade ${letter}, ${points} of 100, ${found}${unknown ? `, ${unknown} not checked` : ""}.`;
+    const found = problems ? ` ${problems} to fix: ${results.filter((r) => r.ok === false).map((r) => r.name).join(", ")}${unknown ? `, ${unknown} not checked` : ""}.` : ""; // the line says it when nothing failed
+    why.textContent = headline(results);
+    if (problems) why.dataset.failed = "";
+    status.textContent = `${what.textContent}: grade ${letter}, ${points} of 100. ${why.textContent}${found}`;
     if (problems) {
       const fixes = results.filter((r) => r.ok === false);
       prompt.textContent = `My web page has ${problems === 1 ? "this problem" : "these problems"}. Fix them one at a time, and tell me what you changed.\n\n${fixes.map((r, i) => `${i + 1}. ${r.critical ? "[critical] " : ""}${r.fix}`).join("\n")}`;

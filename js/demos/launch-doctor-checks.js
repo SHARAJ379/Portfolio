@@ -2,6 +2,7 @@
 // site or the bad example, so both are judged by the same code.
 //   page = { doc, url, files }   doc: a Document, url: a URL, files: [{ name, text }] or null if unreadable
 // A check returns { ok, note, fix }. ok is true, false, or null when it could not be checked.
+// why says what a failure means to someone who is not technical.
 const KEYS = [ // from the real tool: patterns that only match real-looking keys
   /\b[sr]k_live_[0-9a-zA-Z]{20,}/, /\bsk-ant-[A-Za-z0-9_-]{20,}/, /\bsk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_-]{32,}/,
   /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/, /\bAIza[0-9A-Za-z_-]{35}(?![0-9A-Za-z_-])/, /\bgh[pousr]_[A-Za-z0-9]{36,}/,
@@ -19,10 +20,10 @@ function named(element, doc) {
 }
 
 export const CHECKS = [
-  { name: "HTTPS", critical: true, run: ({ url }) => (url.protocol === "https:"
+  { name: "HTTPS", critical: true, why: "The page is not encrypted, so others could read or change it.", run: ({ url }) => (url.protocol === "https:"
     ? { ok: true, note: "encrypted connection" }
     : { ok: false, note: "opened over plain http", fix: "The site can be opened over plain http. Redirect every request to https." }) },
-  { name: "Exposed keys", critical: true, run: ({ files }) => {
+  { name: "Exposed keys", critical: true, why: "A secret key was left in the page, so anyone could copy it and use the account.", run: ({ files }) => {
     if (!files) return { ok: null, note: "a file could not be read" };
     for (const { name, text } of files) {
       const key = KEYS.map((pattern) => text.match(pattern)?.[0]).find(Boolean);
@@ -30,7 +31,7 @@ export const CHECKS = [
     }
     return { ok: true, note: `none in ${count(files.length, "file")}` };
   } },
-  { name: "Mixed content", run: ({ doc, url }) => {
+  { name: "Mixed content", why: "Part of the page is not encrypted, so someone could swap it.", run: ({ doc, url }) => {
     if (url.protocol !== "https:") return { ok: null, note: "only shows on https" };
     const loads = all(doc, "img[src], script[src], iframe[src], video[src], audio[src], source[src], link[rel~=stylesheet][href], link[rel~=preload][href], link[rel~=icon][href]");
     const plain = loads.filter((e) => new URL(e.getAttribute("src") ?? e.getAttribute("href"), url).protocol === "http:");
@@ -38,34 +39,34 @@ export const CHECKS = [
       ? { ok: false, note: `${count(plain.length, "file")} over plain http`, fix: `These files load over plain http: ${plain.map((e) => e.getAttribute("src") ?? e.getAttribute("href")).join(", ")}. Load them over https.` }
       : { ok: true, note: "all files over https" };
   } },
-  { name: "Search info", run: ({ doc }) => {
+  { name: "Search info", why: "The page lacks a title or summary, so searches may show it badly.", run: ({ doc }) => {
     const missing = [!words(doc.querySelector("title")?.textContent) && "title", !words(doc.querySelector('meta[name="description"]')?.content) && "description"].filter(Boolean);
     return missing.length
       ? { ok: false, note: `no ${missing.join(", no ")}`, fix: `The page has no ${missing.join(" and no ")}. Add what is missing to the head, so search results can describe the page.` }
       : { ok: true, note: "title and description" };
   } },
-  { name: "Image text", run: ({ doc }) => {
+  { name: "Image text", why: "A picture has no description, so blind visitors miss what it shows.", run: ({ doc }) => {
     const pictures = all(doc, "img, svg").filter((e) => !e.parentElement.closest("svg"));
     const silent = pictures.filter((e) => (e.localName === "img" ? !e.hasAttribute("alt") : !e.closest("[aria-hidden=true]") && !words(e.getAttribute("aria-label")) && !e.querySelector("title")));
     return silent.length
       ? { ok: false, note: `${count(silent.length, "picture")} without`, fix: `${count(silent.length, "picture has", "pictures have")} no text for screen readers. Add an alt attribute that says what each one shows, or alt="" if it is only decoration.` }
       : { ok: true, note: `${count(pictures.length, "picture")}, all covered` };
   } },
-  { name: "Form labels", run: ({ doc }) => {
+  { name: "Form labels", why: "A form box has no label, so some people cannot tell what to type.", run: ({ doc }) => {
     const fields = all(doc, "input:not([type=hidden], [type=submit], [type=button], [hidden]), select, textarea");
     const silent = fields.filter((e) => !(e.closest("label") && words(e.closest("label").textContent)) && !(e.id && words(doc.querySelector(`label[for="${CSS.escape(e.id)}"]`)?.textContent)) && !named(e, doc));
     return silent.length
       ? { ok: false, note: `${count(silent.length, "field")} without`, fix: `${count(silent.length, "form field has", "form fields have")} no label. A placeholder is not enough. Add a <label> to each field.` }
       : { ok: true, note: `${count(fields.length, "field")}, all labelled` };
   } },
-  { name: "Button names", run: ({ doc }) => {
+  { name: "Button names", why: "A button or link has no name, so blind people cannot use it well.", run: ({ doc }) => {
     const targets = all(doc, "button, a[href]").filter((e) => !e.hidden);
     const silent = targets.filter((e) => !named(e, doc));
     return silent.length
       ? { ok: false, note: `${count(silent.length, "button")} without`, fix: `${count(silent.length, "button or link has", "buttons or links have")} no name, so a screen reader only says "button". Add text or an aria-label.` }
       : { ok: true, note: `${targets.length} buttons and links` };
   } },
-  { name: "Page setup", run: ({ doc }) => {
+  { name: "Page setup", why: "Basic settings are missing, so the page may display or read wrongly.", run: ({ doc }) => {
     const missing = [!words(doc.documentElement.lang) && "language", !/width=device-width/.test(doc.querySelector('meta[name="viewport"]')?.content ?? "") && "phone size"].filter(Boolean);
     return missing.length
       ? { ok: false, note: `no ${missing.join(", no ")} set`, fix: `The page does not set its ${missing.join(" or its ")}. ${[missing.includes("language") && "Add lang to <html>.", missing.includes("phone size") && "Add a viewport meta tag with width=device-width."].filter(Boolean).join(" ")}` }
@@ -84,6 +85,15 @@ export function grade(results) {
   else score = Math.min(Math.max(score, 40), warnings || unknown ? 89 : 100);
   const letter = score >= 90 ? "A" : score >= 75 ? "B" : score >= 60 ? "C" : score >= 40 ? "D" : "F";
   return { letter, score, problems: critical + warnings, unknown };
+}
+
+// One line about the failure that matters most.
+const WORST_FIRST = ["Exposed keys", "HTTPS", "Mixed content", "Form labels", "Button names", "Page setup", "Image text", "Search info"];
+
+export function headline(results) {
+  const worst = WORST_FIRST.map((name) => results.find((r) => r.name === name && r.ok === false)).find(Boolean);
+  if (worst) return worst.why;
+  return results.some((r) => r.ok === null) ? "Nothing failed, but not everything could be checked." : "All checks passed: nothing to fix.";
 }
 
 // This page as it is now, and the text of every file of this site that it has loaded.
